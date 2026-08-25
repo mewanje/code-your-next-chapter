@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Code Your Next Chapter 💙🩷</title>
+
+<style>
+*{box-sizing:border-box}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+margin:0;
+min-height:100vh;
+color:#f8f8ff;
+font-family:Georgia,"Times New Roman",serif;
+background:
+radial-gradient(circle at 10% 10%,rgba(80,150,255,.22),transparent 30%),
+radial-gradient(circle at 90% 20%,rgba(255,110,190,.18),transparent 30%),
+radial-gradient(circle at 50% 90%,rgba(130,80,220,.12),transparent 35%),
+#070916;
+}
+
+.decor{
+position:fixed;
+pointer-events:none;
+z-index:0;
+animation:float 5s ease-in-out infinite;
+}
+
+.star1{top:8%;left:5%;color:#83c8ff;font-size:25px}
+.star2{top:23%;right:7%;color:#ff9dce;font-size:22px}
+.star3{bottom:15%;left:8%;color:#bba0ff;font-size:21px}
+.star4{bottom:7%;right:10%;color:#7ec9ff;font-size:28px}
+.heart1{top:45%;left:3%;color:#ff91c9;font-size:18px}
+.heart2{top:70%;right:4%;color:#79bfff;font-size:18px}
+
+@keyframes float{
+0%,100%{
+transform:translateY(0) rotate(0);
+}
+50%{
+transform:translateY(-12px) rotate(8deg);
+}
+}
+
+.app{
+width:min(920px,94vw);
+margin:24px auto;
+position:relative;
+z-index:2;
+}
+
+.shell{
+background:rgba(10,13,29,.94);
+border:1px solid rgba(130,160,255,.30);
+border-radius:30px;
+box-shadow:
+0 30px 100px rgba(0,0,0,.65),
+0 0 70px rgba(80,120,255,.07);
+overflow:hidden;
+}
+
+.topbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+padding:15px 20px;
+border-bottom:1px solid rgba(130,160,255,.16);
+background:rgba(20,25,50,.82);
+font:10px "Courier New",monospace;
+color:#8bcaff;
+}
+
+.topbar button{
+margin:0;
+}
+
+.content{
+padding:45px clamp(22px,6vw,65px);
+}
+
+.page{
+display:none;
+animation:appear .45s ease;
+}
+
+.page.active{
+display:block;
+}
+
+@keyframes appear{
+from{
+opacity:0;
+transform:translateY(12px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.system{
+font:10px "Courier New",monospace;
+letter-spacing:2px;
+color:#80caff;
+margin-bottom:15px;
+}
+
+.kicker{
+font:10px "Courier New",monospace;
+letter-spacing:4px;
+color:#aeb6d4;
+}
+
+h1{
+font-size:clamp(52px,9vw,88px);
+line-height:.9;
+font-weight:400;
+letter-spacing:-4px;
+margin:35px 0 22px;
+background:linear-gradient(
+120deg,
+#fff,
+#8dc8ff,
+#ffadd6,
+#fff
+);
+-webkit-background-clip:text;
+color:transparent;
+}
+
+h2{
+font-size:clamp(34px,6vw,55px);
+font-weight:400;
+line-height:1;
+margin:18px 0 28px;
+}
+
+h3{
+font-weight:400;
+}
+
+p{
+color:#c7cce0;
+line-height:1.85;
+font-size:16px;
+}
+
+.subtitle{
+color:#c3c9e2;
+font-size:18px;
+}
+
+.quote{
+padding:22px;
+border-left:3px solid #ff91c9;
+background:linear-gradient(
+90deg,
+rgba(255,121,189,.08),
+transparent
+);
+border-radius:0 15px 15px 0;
+color:#dddff0;
+line-height:1.8;
+font-style:italic;
+margin:24px 0;
+}
+
+button{
+border:1px solid rgba(120,151,223,.35);
+background:#20294c;
+color:#fff;
+border-radius:25px;
+padding:11px 17px;
+cursor:pointer;
+font:10px "Courier New",monospace;
+transition:.2s;
+margin:5px 4px 0 0;
+}
+
+button:hover{
+transform:translateY(-2px);
+box-shadow:0 8px 25px rgba(113,156,255,.14);
+}
+
+.primary{
+background:linear-gradient(
+135deg,
+#4d78dd,
+#8b62cf,
+#d46fa8
+);
+border:0;
+}
+
+.home-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:14px;
+margin-top:30px;
+}
+
+.card{
+padding:21px;
+border-radius:17px;
+text-align:left;
+cursor:pointer;
+background:
+linear-gradient(
+145deg,
+rgba(32,44,80,.67),
+rgba(41,21,47,.67)
+);
+border:1px solid rgba(128,153,223,.21);
+transition:.25s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+border-color:rgba(255,145,201,.45);
+box-shadow:0 18px 35px rgba(0,0,0,.25);
+}
+
+.num{
+font:10px "Courier New",monospace;
+color:#7fcaff;
+}
+
+.card h3{
+margin:9px 0 5px;
+font-size:18px;
+}
+
+.card p{
+font-size:12px;
+margin:0;
+color:#aab1ca;
+line-height:1.5;
+}
+
+.profile{
+display:flex;
+gap:28px;
+align-items:center;
+}
+
+.profile img{
+width:205px;
+height:275px;
+object-fit:cover;
+border-radius:18px;
+padding:6px;
+background:linear-gradient(
+135deg,
+#4f85df,
+#df76ae
+);
+box-shadow:0 20px 45px rgba(0,0,0,.4);
+}
+
+.tags span{
+display:inline-block;
+padding:6px 10px;
+border-radius:20px;
+margin:3px;
+background:rgba(80,111,184,.17);
+border:1px solid rgba(140,169,239,.20);
+font:9px "Courier New",monospace;
+color:#bed8ff;
+}
+
+.tech{
+margin:22px 0;
+padding:19px;
+border-radius:15px;
+background:#060914;
+border:1px solid rgba(123,164,232,.20);
+color:#82d5ff;
+font:11px/1.9 "Courier New",monospace;
+}
+
+.timeline{
+border-left:2px solid #6b9eff;
+margin:30px 0;
+padding-left:24px;
+}
+
+.event{
+margin-bottom:25px;
+}
+
+.event b{
+color:#ff9dce;
+font:13px "Courier New",monospace;
+}
+
+.event h3{
+margin:7px 0;
+}
+
+.memory-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:14px;
+}
+
+.memory{
+padding:20px;
+border-radius:16px;
+background:
+linear-gradient(
+145deg,
+rgba(38,54,95,.67),
+rgba(48,23,47,.67)
+);
+border:1px solid rgba(128,153,223,.21);
+transition:.25s;
+}
+
+.memory:hover{
+transform:translateY(-4px);
+border-color:rgba(255,145,201,.4);
+}
+
+.memory small{
+color:#7fcaff;
+font:9px "Courier New",monospace;
+}
+
+.memory h3{
+margin:9px 0;
+}
+
+.memory p{
+font-size:12px;
+margin:0;
+line-height:1.65;
+}
+
+textarea{
+width:100%;
+height:270px;
+margin-top:15px;
+padding:18px;
+border-radius:15px;
+border:1px solid rgba(128,153,223,.27);
+background:#070a15;
+color:#f3f4ff;
+font:15px/1.8 Georgia,serif;
+resize:vertical;
+outline:none;
+}
+
+textarea:focus{
+border-color:#ff8fc7;
+box-shadow:0 0 25px rgba(255,120,190,.07);
+}
+
+.status{
+height:18px;
+color:#7be0a6;
+font:10px "Courier New",monospace;
+margin-top:8px;
+}
+
+.photo-actions{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+margin:20px 0;
+}
+
+input[type=file]{
+display:none;
+}
+
+.photo-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:20px;
+}
+
+.polaroid{
+background:#f8f4ed;
+padding:10px 10px 6px;
+color:#25283a;
+box-shadow:0 14px 30px rgba(0,0,0,.45);
+transform:rotate(-1deg);
+transition:.3s;
+}
+
+.polaroid:nth-child(even){
+transform:rotate(1.5deg);
+}
+
+.polaroid:hover{
+transform:rotate(0) translateY(-5px);
+}
+
+.polaroid img{
+width:100%;
+height:230px;
+object-fit:cover;
+display:block;
+}
+
+.caption{
+padding:10px 4px 3px;
+text-align:center;
+font-size:13px;
+}
+
+.caption input{
+width:100%;
+border:0;
+outline:none;
+text-align:center;
+font:13px Georgia,serif;
+padding:5px;
+background:transparent;
+color:#25283a;
+}
+
+.remove{
+background:#25283c;
+color:#fff;
+border:0;
+font-size:9px;
+margin:0 0 5px;
+}
+
+.empty{
+padding:40px 20px;
+text-align:center;
+border:1px dashed rgba(120,151,223,.34);
+border-radius:18px;
+color:#aeb6d2;
+line-height:1.8;
+}
+
+.surprise{
+text-align:center;
+padding:38px 25px;
+border-radius:20px;
+background:
+linear-gradient(
+145deg,
+rgba(38,58,121,.13),
+rgba(220,114,163,.13)
+);
+border:1px solid rgba(155,168,255,.20);
+}
+
+.result{
+min-height:55px;
+color:#ffafd5;
+line-height:1.7;
+margin-top:15px;
+}
+
+.footer{
+text-align:center;
+color:#656d8b;
+font:9px "Courier New",monospace;
+margin-top:35px;
+}
+
+.section-note{
+padding:18px;
+border-radius:15px;
+background:linear-gradient(
+135deg,
+rgba(80,120,230,.10),
+rgba(230,100,175,.08)
+);
+border:1px solid rgba(140,160,240,.18);
+color:#bfc5dc;
+line-height:1.7;
+font-size:14px;
+margin:20px 0;
+}
+
+.garden-title{
+text-align:center;
+font-size:25px;
+margin:10px 0;
+color:#ffd1e7;
+}
+
+@media(max-width:650px){
+
+.home-grid,
+.memory-grid,
+.photo-grid{
+grid-template-columns:1fr;
+}
+
+.profile{
+flex-direction:column;
+text-align:center;
+}
+
+.profile img{
+width:190px;
+height:250px;
+}
+
+h1{
+font-size:52px;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="decor star1">✦</div>
+<div class="decor star2">♡</div>
+<div class="decor star3">✧</div>
+<div class="decor star4">♥</div>
+<div class="decor heart1">♡</div>
+<div class="decor heart2">✦</div>
+
+<div class="app">
+
+<div class="shell">
+
+<div class="topbar">
+
+<span>CODE_YOUR_NEXT_CHAPTER.exe</span>
+
+<button onclick="go('home')">
+⌂ HOME
+</button>
+
+</div>
+
+<div class="content">
+
+
+<!-- HOME -->
+
+<section class="page active" id="home">
+
+<div class="system">
+&gt; welcome, explorer ✦
+</div>
+
+<div class="kicker">
+A PERSONAL DIGITAL ARCHIVE
+</div>
+
+<h1>
+Code Your<br>
+Next Chapter
+</h1>
+
+<div class="subtitle">
+A little world of memories, laughter, lessons, ideas and things still being built. 💙🩷
+</div>
+
+<div class="quote">
+Don't read this like a book.<br>
+Wander through it.
+</div>
+
+<div class="home-grid">
+
+<div class="card" onclick="go('mathew')">
+<div class="num">01</div>
+<h3>Meet Mathew 💙</h3>
+<p>The person behind the code.</p>
+</div>
+
+<div class="card" onclick="go('builder')">
+<div class="num">02</div>
+<h3>The Builder 💻</h3>
+<p>Ideas, technology and innovation.</p>
+</div>
+
+<div class="card" onclick="go('lessons')">
+<div class="num">03</div>
+<h3>Things I Learned 🌱</h3>
+<p>The lessons that stayed.</p>
+</div>
+
+<div class="card" onclick="go('timeline')">
+<div class="num">04</div>
+<h3>Our Timeline 🕰️</h3>
+<p>2024 → 2025 → 2026 → next.</p>
+</div>
+
+<div class="card" onclick="go('memories')">
+<div class="num">05</div>
+<h3>Memory Lane 🍦</h3>
+<p>The little moments that became big memories.</p>
+</div>
+
+<div class="card" onclick="go('photos')">
+<div class="num">06</div>
+<h3>Our Photo Garden 📸</h3>
+<p>Add memories whenever you want.</p>
+</div>
+
+<div class="card" onclick="go('germany')">
+<div class="num">07</div>
+<h3>A New Chapter 🇩🇪</h3>
+<p>Germany, rebuilding and beginning again.</p>
+</div>
+
+<div class="card" onclick="go('mathewspace')">
+<div class="num">08</div>
+<h3>Mathew's Space 💭</h3>
+<p>No expectations. Just somewhere to let things out.</p>
+</div>
+
+<div class="card" onclick="go('mercy')">
+<div class="num">09</div>
+<h3>Mercy's Letter 🩷</h3>
+<p>Your words. Your page.</p>
+</div>
+
+<div class="card" onclick="go('surprise')">
+<div class="num">10</div>
+<h3>Something Unexpected ✨</h3>
+<p>Because every good archive needs a secret.</p>
+</div>
+
+</div>
+
+<div class="footer">
+2024 → 2025 → 2026 → UNKNOWN ✦
+</div>
+
+</section>
+
+
+<!-- MATHEW -->
+
+<section class="page" id="mathew">
+
+<div class="system">
+&gt; person.profile
+</div>
+
+<div class="kicker">
+THE PERSON BEHIND THE CODE
+</div>
+
+<h2>
+Mathew 💙
+</h2>
+
+<div class="profile">
+
+<img src="mathew.jpg" alt="Mathew">
+
+<div>
+
+<h3>
+The Builder ✦
+</h3>
+
+<p>
+Determined. Caring. Principled. Curious.
+Someone who wants to create things rather than simply watch the world happen.
+</p>
+
+<div class="tags">
+
+<span>DETERMINED</span>
+<span>CARING</span>
+<span>INNOVATOR</span>
+<span>CODER</span>
+<span>PRINCIPLES</span>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="tech">
+
+DETERMINATION = HIGH<br>
+CARING = PRESENT<br>
+PRINCIPLES = LOCKED<br>
+INNOVATION = IN_PROGRESS<br>
+STATUS = BUILDING ✦
+
+</div>
+
+</section>
+
+
+<!-- BUILDER -->
+
+<section class="page" id="builder">
+
+<div class="system">
+&gt; builder.mode // active
+</div>
+
+<div class="kicker">
+THE INNOVATOR
+</div>
+
+<h2>
+Ideas Become Things 💻
+</h2>
+
+<p>
+There is something exciting about somebody who doesn't only consume technology, but wants to build with it.
+</p>
+
+<p>
+There are ideas in development that I won't reveal here. 🔐
+Some things deserve to stay classified until they're ready.
+</p>
+
+<div class="tech">
+
+BUILD_MODE = ACTIVE<br>
+CURIOSITY = HIGH<br>
+IDEAS = IN_DEVELOPMENT<br>
+SECRET_PROJECT = CLASSIFIED 🔐<br>
+INNOVATION = IN_PROGRESS<br>
+POTENTIAL = UNDEFINED ✨
+
+</div>
+
+<p>
+Keep experimenting. Keep creating. Keep learning.
+The things you're building today might become something much bigger tomorrow.
+</p>
+
+<div class="quote">
+Maybe one day we'll look back at the things you're building now and say,
+"Wait... you actually made that?" 😂
+</div>
+
+</section>
+
+
+<!-- LESSONS -->
+
+<section class="page" id="lessons">
+
+<div class="system">
+&gt; lessons.log
+</div>
+
+<div class="kicker">
+THINGS THAT STAYED
+</div>
+
+<h2>
+What I Learned 🌱
+</h2>
+
+<div class="memory-grid">
+
+<div class="memory">
+<small>LESSON_001</small>
+<h3>Determination</h3>
+<p>
+One has to be determined and firm with their decisions.
+</p>
+</div>
+
+<div class="memory">
+<small>LESSON_002</small>
+<h3>Take Risks</h3>
+<p>
+Life isn't always that serious.
+Sometimes you can take a risk, survive it and keep moving.
+</p>
+</div>
+
+<div class="memory">
+<small>LESSON_003</small>
+<h3>Improve Yourself</h3>
+<p>
+I discovered that I need to keep improving myself,
+especially when it comes to procrastination.
+</p>
+</div>
+
+<div class="memory">
+<small>LESSON_004</small>
+<h3>Love</h3>
+<p>
+Perhaps the biggest thing I learned was how deeply I can love.
+</p>
+</div>
+
+<div class="memory">
+<small>LESSON_005</small>
+<h3>Don't Let Anyone Rule You</h3>
+<p>
+Don't allow someone else to decide who you should become.
+</p>
+</div>
+
+</div>
+
+<div class="quote">
+The chapter where I am rebuilding everything —
+not only myself. I'm rebuilding everything.
+</div>
+
+</section>
+
+
+<!-- TIMELINE -->
+
+<section class="page" id="timeline">
+
+<div class="system">
+&gt; timeline.exe
+</div>
+
+<div class="kicker">
+THE TIMELINE
+</div>
+
+<h2>
+2024 → 2025 → 2026 → NEXT
+</h2>
+
+<div class="timeline">
+
+<div class="event">
+
+<b>2024</b>
+
+<h3>
+The Beginning ✦
+</h3>
+
+<p>
+New experiences. Walks. Conversations.
+Ice cream. Java. Firsts. Difficult moments and memories.
+</p>
+
+</div>
+
+<div class="event">
+
+<b>2025</b>
+
+<h3>
+The Complicated Build
+</h3>
+
+<p>
+Good memories, hard moments, growing, learning and changing.
+</p>
+
+</div>
+
+<div class="event">
+
+<b>2026</b>
+
+<h3>
+Rebuilding 🩷
+</h3>
+
+<p>
+New responsibilities. New dreams.
+Germany. Technology. Writing. Building.
+</p>
+
+</div>
+
+<div class="event">
+
+<b>NEXT</b>
+
+<h3>
+Unknown ✨
+</h3>
+
+<p>
+No one knows exactly what comes next.
+And maybe that's okay.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- MEMORIES -->
+
+<section class="page" id="memories">
+
+<div class="system">
+&gt; memory.vault // open
+</div>
+
+<div class="kicker">
+MEMORY LANE
+</div>
+
+<h2>
+The Little Things ♡
+</h2>
+
+<div class="memory-grid">
+
+<div class="memory">
+
+<small>
+MEMORY_001
+</small>
+
+<h3>
+🍦 The Ice Cream Date
+</h3>
+
+<p>
+We went for ice cream, and you bought mine.
+Simple, but it stayed.
+</p>
+
+</div>
+
+
+<div class="memory">
+
+<small>
+MEMORY_002
+</small>
+
+<h3>
+🌿 The First Walk
+</h3>
+
+<p>
+We walked, talked and spent time together.
+And somewhere in that walk came my first kiss.
+</p>
+
+</div>
+
+
+<div class="memory">
+
+<small>
+MEMORY_003
+</small>
+
+<h3>
+The Railway Apology
+</h3>
+
+<p>
+You apologized and acknowledged that you hadn't always been the best to me.
+I remember how loved I felt.
+</p>
+
+</div>
+
+
+<div class="memory">
+
+<small>
+MEMORY_004
+</small>
+
+<h3>
+🤍 Everything Will Be Okay
+</h3>
+
+<p>
+You noticed when I was crying, stayed and gave me a shoulder to cry on.
+</p>
+
+</div>
+
+
+<div class="memory">
+
+<small>
+MEMORY_005
+</small>
+
+<h3>
+🌿 Easter 2025
+</h3>
+
+<p>
+A whole day together:
+sitting around, watching a movie and simply existing in the same space.
+</p>
+
+</div>
+
+
+<div class="memory">
+
+<small>
+MEMORY_006
+</small>
+
+<h3>
+💻 Java_001
+</h3>
+
+<p>
+You taught me Java.
+The lessons stopped, but the memory stayed.
+</p>
+
+</div>
+
+
+<div class="memory">
+
+<small>
+MEMORY_007
+</small>
+
+<h3>
+🔐 Together
+</h3>
+
+<p>
+November–December 2024 was stressful,
+but you stood beside me and we pushed through it together.
+</p>
+
+</div>
+
+
+<div class="memory">
+
+<small>
+MEMORY_008
+</small>
+
+<h3>
+🥪 Sausages & Simple Days
+</h3>
+
+<p>
+You bought sausages, I cooked,
+and somehow ordinary moments became memories.
+</p>
+
+</div>
+
+
+<div class="memory">
+
+<small>
+MEMORY_009
+</small>
+
+<h3>
+💻 The Laptop Moment
+</h3>
+
+<p>
+I showed you my broken laptop and, for a moment,
+felt cared for in that little father-figure way that meant more than I could explain.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- PHOTO GARDEN -->
+
+<section class="page" id="photos">
+
+<div class="system">
+&gt; photo.garden // growing
+</div>
+
+<div class="kicker">
+OUR PHOTO GARDEN 📸
+</div>
+
+<h2>
+Add As You Go
+</h2>
+
+<div class="garden-title">
+Some memories are better seen than explained. 🌷
+</div>
+
+<div class="section-note">
+
+This space is intentionally open-ended.
+
+Whenever you remember another moment,
+come back and plant it here.
+
+You don't need to edit the website code.
+
+Just click <b>ADD A MEMORY</b>,
+choose your picture,
+and it will appear in the garden.
+
+</div>
+
+<div class="photo-actions">
+
+<label for="photoInput">
+
+<button type="button" class="primary">
+＋ ADD A MEMORY
+</button>
+
+</label>
+
+<input
+id="photoInput"
+type="file"
+accept="image/*"
+multiple
+>
+
+<button onclick="clearPhotos()">
+CLEAR ALL PHOTOS
+</button>
+
+</div>
+
+<div
+class="status"
+id="photoStatus">
+</div>
+
+<div
+id="photoGrid"
+class="photo-grid">
+</div>
+
+<div class="footer">
+THE GARDEN GROWS WITH YOU 💙🩷
+</div>
+
+</section>
+
+
+<!-- GERMANY -->
+
+<section class="page" id="germany">
+
+<div class="system">
+&gt; journey.germany.exe
+</div>
+
+<div class="kicker">
+A NEW CHAPTER
+</div>
+
+<h2>
+Germany 🇩🇪✨
+</h2>
+
+<p>
+Somewhere along the way,
+my own life started changing too.
+</p>
+
+<p>
+A new country.
+A new beginning.
+Nursing.
+New responsibilities.
+A completely different environment.
+</p>
+
+<p>
+This chapter isn't only about where I came from.
+It is about where I am going.
+</p>
+
+<div class="tech">
+
+2024 → BEGINNING<br>
+2025 → LESSONS<br>
+2026 → GERMANY<br>
+2026 → NURSING<br>
+FUTURE → BUILDING 🌱
+
+</div>
+
+<div class="quote">
+We don't have to know exactly where every road ends.
+Sometimes we just have to keep walking.
+</div>
+
+</section>
+
+
+<!-- MATHEW SPACE -->
+
+<section class="page" id="mathewspace">
+
+<div class="system">
+&gt; private.space // optional
+</div>
+
+<div class="kicker">
+MATHEW'S SPACE 💙
+</div>
+
+<h2>
+A Place To Just Be
+</h2>
+
+<p>
+This page isn't asking for plans,
+goals, explanations or answers.
+</p>
+
+<p>
+It's simply here if you ever feel like writing something down.
+A thought. A frustration. A random idea.
+A bad day. A good day. Something that makes no sense.
+</p>
+
+<p>
+No pressure to fill it.
+No pressure to explain it.
+</p>
+
+<textarea
+id="mathewText"
+placeholder="Write whatever you want here..."
+></textarea>
+
+<button
+class="primary"
+onclick="saveText('mathewText','mathewStatus')">
+SAVE THIS SPACE
+</button>
+
+<div
+class="status"
+id="mathewStatus">
+</div>
+
+</section>
+
+
+<!-- MERCY -->
+
+<section class="page" id="mercy">
+
+<div class="system">
+&gt; mercy.final_message // user_written
+</div>
+
+<div class="kicker">
+A MESSAGE FROM MERCY 🩷
+</div>
+
+<h2>
+Your Turn.
+</h2>
+
+<p>
+This page is deliberately yours.
+I am not writing this one for you.
+</p>
+
+<p>
+These are your words,
+your thoughts and your voice.
+Take your time.
+</p>
+
+<div class="quote">
+No template.
+No perfect words.
+Just yours. 🩷
+</div>
+
+<textarea
+id="mercyText"
+placeholder="Dear Mathew,
+
+Write your message here...
+
+Take all the space you need."
+></textarea>
+
+<button
+class="primary"
+onclick="saveText('mercyText','mercyStatus')">
+SAVE MY MESSAGE
+</button>
+
+<div
+class="status"
+id="mercyStatus">
+</div>
+
+</section>
+
+
+<!-- SURPRISE -->
+
+<section class="page" id="surprise">
+
+<div class="system">
+&gt; surprise.exe // waiting
+</div>
+
+<div class="kicker">
+A LITTLE SOMETHING ✨
+</div>
+
+<h2>
+Are You Curious?
+</h2>
+
+<div class="surprise">
+
+<div
+style="font-size:50px"
+id="lock">
+🔐
+</div>
+
+<p>
+There may or may not be something hidden here.
+</p>
+
+<button
+class="primary"
+onclick="surprise()">
+UNLOCK ✦
+</button>
+
+<div
+class="result"
+id="result">
+</div>
+
+</div>
+
+<div class="quote">
+Every good archive needs at least one thing you weren't expecting. 😂
+</div>
+
+</section>
+
+
+</div>
+</div>
+</div>
+
+
+<script>
+
+/* PAGE NAVIGATION */
+
+const pages=[
+...document.querySelectorAll(".page")
+];
+
+function go(id){
+
+pages.forEach(function(page){
+page.classList.remove("active");
+});
+
+const selected=document.getElementById(id);
+
+if(selected){
+selected.classList.add("active");
+}
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+}
+
+
+/* SAVE TEXT */
+
+function saveText(id,statusId){
+
+const text=document.getElementById(id).value;
+
+if(!text.trim()){
+
+document.getElementById(statusId).textContent=
+"NOTHING TO SAVE YET.";
+
+return;
+
+}
+
+localStorage.setItem(id,text);
+
+document.getElementById(statusId).textContent=
+"SAVED ✓";
+
+}
+
+
+/* LOAD TEXT */
+
+function loadText(id){
+
+const saved=localStorage.getItem(id);
+
+if(saved){
+
+document.getElementById(id).value=saved;
+
+}
+
+}
+
+
+/* SURPRISE */
+
+function surprise(){
+
+document.getElementById("lock").textContent="✨";
+
+const messages=[
+
+"Achievement unlocked: Memory Keeper 💙",
+
+"Keep building your garden. 🌱",
+
+"Future loading... please do not close the program. 😂",
+
+"Some chapters are complicated. That doesn't make them meaningless.",
+
+"Blue + pink = purple. Apparently we just discovered science. 😂",
+
+"Keep creating. Something good may be waiting inside the next version of you.",
+
+"Plot twist: you actually made it through the archive. ✦"
+
+];
+
+const random=
+messages[
+Math.floor(
+Math.random()*messages.length
+)
+];
+
+document.getElementById("result").textContent=random;
+
+}
+
+
+/* PHOTO GARDEN */
+
+let photos=
+JSON.parse(
+localStorage.getItem("photoGarden") || "[]"
+);
+
+
+/* RENDER PHOTOS */
+
+function renderPhotos(){
+
+const grid=
+document.getElementById("photoGrid");
+
+grid.innerHTML="";
+
+
+if(!photos.length){
+
+grid.innerHTML=`
+
+<div
+class="empty"
+style="grid-column:1/-1">
+
+🌷
+
+<br><br>
+
+Your garden is waiting
+for its first memory.
+
+<br><br>
+
+Click
+<b>＋ ADD A MEMORY</b>
+above.
+
+</div>
+
+`;
+
+return;
+
+}
+
+
+photos.forEach(function(photo,index){
+
+const wrap=
+document.createElement("div");
+
+wrap.className="polaroid";
+
+wrap.innerHTML=`
+
+<button
+class="remove"
+onclick="removePhoto(${index})">
+
+REMOVE
+
+</button>
+
+<img
+src="${photo.data}"
+alt="Memory ${index+1}"
+>
+
+<div class="caption">
+
+<input
+value="${escapeHtml(photo.caption || "A memory worth keeping ♡")}"
+onchange="updateCaption(${index},this.value)"
+>
+
+</div>
+
+`;
+
+grid.appendChild(wrap);
+
+});
+
+}
+
+
+/* SAFE CAPTION */
+
+function escapeHtml(text){
+
+return String(text)
+
+.replace(/&/g,"&amp;")
+
+.replace(/"/g,"&quot;")
+
+.replace(/</g,"&lt;")
+
+.replace(/>/g,"&gt;");
+
+}
+
+
+/* ADD PHOTOS */
+
+document
+.getElementById("photoInput")
+.addEventListener(
+"change",
+function(event){
+
+const files=
+[...event.target.files];
+
+if(!files.length){
+return;
+}
+
+let completed=0;
+
+files.forEach(function(file){
+
+const reader=
+new FileReader();
+
+reader.onload=
+function(e){
+
+photos.push({
+
+data:e.target.result,
+
+caption:
+file.name.replace(
+/\.[^/.]+$/,
+""
+)
+
+});
+
+completed++;
+
+if(completed===files.length){
+
+try{
+
+localStorage.setItem(
+"photoGarden",
+JSON.stringify(photos)
+);
+
+document.getElementById(
+"photoStatus"
+).textContent=
+files.length+
+" MEMORY(IES) ADDED ✓";
+
+renderPhotos();
+
+}
+
+catch(error){
+
+document.getElementById(
+"photoStatus"
+).textContent=
+"Browser storage is full. Try smaller photos.";
+
+}
+
+}
+
+};
+
+reader.readAsDataURL(file);
+
+});
+
+event.target.value="";
+
+}
+);
+
+
+/* CHANGE CAPTION */
+
+function updateCaption(index,value){
+
+photos[index].caption=value;
+
+localStorage.setItem(
+"photoGarden",
+JSON.stringify(photos)
+);
+
+}
+
+
+/* REMOVE PHOTO */
+
+function removePhoto(index){
+
+if(
+confirm(
+"Remove this memory from the garden?"
+)
+){
+
+photos.splice(index,1);
+
+localStorage.setItem(
+"photoGarden",
+JSON.stringify(photos)
+);
+
+renderPhotos();
+
+}
+
+}
+
+
+/* CLEAR ALL */
+
+function clearPhotos(){
+
+if(!photos.length){
+return;
+}
+
+if(
+confirm(
+"Remove all photos from the garden?"
+)
+){
+
+photos=[];
+
+localStorage.removeItem(
+"photoGarden"
+);
+
+renderPhotos();
+
+}
+
+}
+
+
+/* LOAD EVERYTHING */
+
+loadText("mathewText");
+
+loadText("mercyText");
+
+renderPhotos();
+
+</script>
+
+</body>
+</html>
