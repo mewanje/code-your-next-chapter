@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -84,14 +85,8 @@ animation:appear .45s ease;
 .page.active{display:block}
 
 @keyframes appear{
-from{
-opacity:0;
-transform:translateY(12px);
-}
-to{
-opacity:1;
-transform:translateY(0);
-}
+from{opacity:0;transform:translateY(12px)}
+to{opacity:1;transform:translateY(0)}
 }
 
 .system{
@@ -113,13 +108,7 @@ line-height:.9;
 font-weight:400;
 letter-spacing:-4px;
 margin:35px 0 22px;
-background:linear-gradient(
-120deg,
-#fff,
-#8dc8ff,
-#ffadd6,
-#fff
-);
+background:linear-gradient(120deg,#fff,#8dc8ff,#ffadd6,#fff);
 -webkit-background-clip:text;
 color:transparent;
 }
@@ -131,9 +120,7 @@ line-height:1;
 margin:18px 0 28px;
 }
 
-h3{
-font-weight:400;
-}
+h3{font-weight:400}
 
 p{
 color:#c7cce0;
@@ -149,11 +136,7 @@ font-size:18px;
 .quote{
 padding:22px;
 border-left:3px solid #ff91c9;
-background:linear-gradient(
-90deg,
-rgba(255,121,189,.08),
-transparent
-);
+background:linear-gradient(90deg,rgba(255,121,189,.08),transparent);
 border-radius:0 15px 15px 0;
 color:#dddff0;
 line-height:1.8;
@@ -179,12 +162,7 @@ box-shadow:0 8px 25px rgba(113,156,255,.14);
 }
 
 .primary{
-background:linear-gradient(
-135deg,
-#4d78dd,
-#8b62cf,
-#d46fa8
-);
+background:linear-gradient(135deg,#4d78dd,#8b62cf,#d46fa8);
 border:0;
 }
 
@@ -200,12 +178,7 @@ padding:21px;
 border-radius:17px;
 text-align:left;
 cursor:pointer;
-background:
-linear-gradient(
-145deg,
-rgba(32,44,80,.67),
-rgba(41,21,47,.67)
-);
+background:linear-gradient(145deg,rgba(32,44,80,.67),rgba(41,21,47,.67));
 border:1px solid rgba(128,153,223,.21);
 transition:.25s;
 }
@@ -245,11 +218,7 @@ height:275px;
 object-fit:cover;
 border-radius:18px;
 padding:6px;
-background:linear-gradient(
-135deg,
-#4f85df,
-#df76ae
-);
+background:linear-gradient(135deg,#4f85df,#df76ae);
 box-shadow:0 20px 45px rgba(0,0,0,.4);
 }
 
@@ -280,18 +249,14 @@ margin:30px 0;
 padding-left:24px;
 }
 
-.event{
-margin-bottom:25px;
-}
+.event{margin-bottom:25px}
 
 .event b{
 color:#ff9dce;
 font:13px "Courier New",monospace;
 }
 
-.event h3{
-margin:7px 0;
-}
+.event h3{margin:7px 0}
 
 .memory-grid{
 display:grid;
@@ -302,12 +267,7 @@ gap:14px;
 .memory{
 padding:20px;
 border-radius:16px;
-background:
-linear-gradient(
-145deg,
-rgba(38,54,95,.67),
-rgba(48,23,47,.67)
-);
+background:linear-gradient(145deg,rgba(38,54,95,.67),rgba(48,23,47,.67));
 border:1px solid rgba(128,153,223,.21);
 transition:.25s;
 }
@@ -322,9 +282,7 @@ color:#7fcaff;
 font:9px "Courier New",monospace;
 }
 
-.memory h3{
-margin:9px 0;
-}
+.memory h3{margin:9px 0}
 
 .memory p{
 font-size:12px;
@@ -332,20 +290,12 @@ margin:0;
 line-height:1.65;
 }
 
-
-/* =========================
-   WRITING / JOURNAL AREAS
-   ========================= */
+/* JOURNAL */
 
 .writing-intro{
 padding:18px;
 border-radius:15px;
-background:
-linear-gradient(
-135deg,
-rgba(80,120,230,.10),
-rgba(230,100,175,.08)
-);
+background:linear-gradient(135deg,rgba(80,120,230,.10),rgba(230,100,175,.08));
 border:1px solid rgba(140,160,240,.18);
 color:#bfc5dc;
 line-height:1.7;
@@ -359,7 +309,7 @@ margin:25px 0 35px;
 
 .thought-editor textarea{
 width:100%;
-height:150px;
+height:180px;
 padding:18px;
 border-radius:15px;
 border:1px solid rgba(128,153,223,.27);
@@ -370,7 +320,7 @@ resize:vertical;
 outline:none;
 }
 
-.thought-editor textarea:focus{
+textarea:focus{
 border-color:#ff8fc7;
 box-shadow:0 0 25px rgba(255,120,190,.07);
 }
@@ -390,12 +340,7 @@ margin-top:30px;
 padding:20px;
 margin:15px 0;
 border-radius:17px;
-background:
-linear-gradient(
-145deg,
-rgba(38,54,95,.48),
-rgba(48,23,47,.48)
-);
+background:linear-gradient(145deg,rgba(38,54,95,.48),rgba(48,23,47,.48));
 border:1px solid rgba(128,153,223,.21);
 box-shadow:0 10px 25px rgba(0,0,0,.15);
 animation:appear .35s ease;
@@ -417,8 +362,6 @@ font-size:15px;
 
 .thought-remove{
 background:#25283c;
-color:#fff;
-border:0;
 font-size:9px;
 margin-top:14px;
 }
@@ -455,30 +398,10 @@ resize:vertical;
 outline:none;
 }
 
-.big-message:focus{
-border-color:#ff8fc7;
-box-shadow:0 0 25px rgba(255,120,190,.07);
-}
-
-
-/* =========================
-   PHOTOS
-   ========================= */
-
-textarea{
-width:100%;
-padding:18px;
-border-radius:15px;
-border:1px solid rgba(128,153,223,.27);
-background:#070a15;
-color:#f3f4ff;
-font:15px/1.8 Georgia,serif;
-resize:vertical;
-outline:none;
-}
+/* PHOTOS */
 
 .status{
-height:18px;
+min-height:18px;
 color:#7be0a6;
 font:10px "Courier New",monospace;
 margin-top:8px;
@@ -493,6 +416,23 @@ margin:20px 0;
 
 input[type=file]{
 display:none;
+}
+
+/* FIXED PHOTO UPLOAD BUTTON */
+.upload-button{
+display:inline-block;
+border-radius:25px;
+padding:11px 17px;
+cursor:pointer;
+font:10px "Courier New",monospace;
+color:#fff;
+background:linear-gradient(135deg,#4d78dd,#8b62cf,#d46fa8);
+transition:.2s;
+}
+
+.upload-button:hover{
+transform:translateY(-2px);
+box-shadow:0 8px 25px rgba(113,156,255,.14);
 }
 
 .photo-grid{
@@ -563,12 +503,7 @@ line-height:1.8;
 text-align:center;
 padding:38px 25px;
 border-radius:20px;
-background:
-linear-gradient(
-145deg,
-rgba(38,58,121,.13),
-rgba(220,114,163,.13)
-);
+background:linear-gradient(145deg,rgba(38,58,121,.13),rgba(220,114,163,.13));
 border:1px solid rgba(155,168,255,.20);
 }
 
@@ -589,12 +524,7 @@ margin-top:35px;
 .section-note{
 padding:18px;
 border-radius:15px;
-background:
-linear-gradient(
-135deg,
-rgba(80,120,230,.10),
-rgba(230,100,175,.08)
-);
+background:linear-gradient(135deg,rgba(80,120,230,.10),rgba(230,100,175,.08));
 border:1px solid rgba(140,160,240,.18);
 color:#bfc5dc;
 line-height:1.7;
@@ -645,35 +575,22 @@ font-size:52px;
 <div class="decor heart2">✦</div>
 
 <div class="app">
-
 <div class="shell">
 
 <div class="topbar">
-
 <span>CODE_YOUR_NEXT_CHAPTER.exe</span>
-
-<button onclick="go('home')">
-⌂ HOME
-</button>
-
+<button onclick="go('home')">⌂ HOME</button>
 </div>
 
 <div class="content">
 
-
-<!-- =========================
-     HOME
-========================= -->
+<!-- HOME -->
 
 <section class="page active" id="home">
 
-<div class="system">
-&gt; welcome, explorer ✦
-</div>
+<div class="system">&gt; welcome, explorer ✦</div>
 
-<div class="kicker">
-A PERSONAL DIGITAL ARCHIVE
-</div>
+<div class="kicker">A PERSONAL DIGITAL ARCHIVE</div>
 
 <h1>
 Code Your<br>
@@ -760,23 +677,14 @@ Wander through it.
 </section>
 
 
-<!-- =========================
-     MATHEW
-========================= -->
+<!-- MATHEW -->
 
 <section class="page" id="mathew">
 
-<div class="system">
-&gt; person.profile
-</div>
+<div class="system">&gt; person.profile</div>
+<div class="kicker">THE PERSON BEHIND THE CODE</div>
 
-<div class="kicker">
-THE PERSON BEHIND THE CODE
-</div>
-
-<h2>
-Mathew 💙
-</h2>
+<h2>Mathew 💙</h2>
 
 <div class="profile">
 
@@ -784,9 +692,7 @@ Mathew 💙
 
 <div>
 
-<h3>
-The Builder ✦
-</h3>
+<h3>The Builder ✦</h3>
 
 <p>
 Determined. Caring. Principled. Curious.
@@ -794,52 +700,39 @@ Someone who wants to create things rather than simply watch the world happen.
 </p>
 
 <div class="tags">
-
 <span>DETERMINED</span>
 <span>CARING</span>
 <span>INNOVATOR</span>
 <span>CODER</span>
 <span>PRINCIPLES</span>
-
 </div>
 
 </div>
-
 </div>
 
 <div class="tech">
-
 DETERMINATION = HIGH<br>
 CARING = PRESENT<br>
 PRINCIPLES = LOCKED<br>
 INNOVATION = IN_PROGRESS<br>
 STATUS = BUILDING ✦
-
 </div>
 
 </section>
 
 
-<!-- =========================
-     BUILDER
-========================= -->
+<!-- BUILDER -->
 
 <section class="page" id="builder">
 
-<div class="system">
-&gt; builder.mode // active
-</div>
+<div class="system">&gt; builder.mode // active</div>
+<div class="kicker">THE INNOVATOR</div>
 
-<div class="kicker">
-THE INNOVATOR
-</div>
-
-<h2>
-Ideas Become Things 💻
-</h2>
+<h2>Ideas Become Things 💻</h2>
 
 <p>
-There is something exciting about somebody who doesn't only consume technology, but wants to build with it.
+There is something exciting about somebody who doesn't only consume technology,
+but wants to build with it.
 </p>
 
 <p>
@@ -848,14 +741,12 @@ Some things deserve to stay classified until they're ready.
 </p>
 
 <div class="tech">
-
 BUILD_MODE = ACTIVE<br>
 CURIOSITY = HIGH<br>
 IDEAS = IN_DEVELOPMENT<br>
 SECRET_PROJECT = CLASSIFIED 🔐<br>
 INNOVATION = IN_PROGRESS<br>
 POTENTIAL = UNDEFINED ✨
-
 </div>
 
 <p>
@@ -871,66 +762,45 @@ Maybe one day we'll look back at the things you're building now and say,
 </section>
 
 
-<!-- =========================
-     LESSONS
-========================= -->
+<!-- LESSONS -->
 
 <section class="page" id="lessons">
 
-<div class="system">
-&gt; lessons.log
-</div>
+<div class="system">&gt; lessons.log</div>
+<div class="kicker">THINGS THAT STAYED</div>
 
-<div class="kicker">
-THINGS THAT STAYED
-</div>
-
-<h2>
-What I Learned 🌱
-</h2>
+<h2>What I Learned 🌱</h2>
 
 <div class="memory-grid">
 
 <div class="memory">
 <small>LESSON_001</small>
 <h3>Determination</h3>
-<p>
-One has to be determined and firm with their decisions.
-</p>
+<p>One has to be determined and firm with their decisions.</p>
 </div>
 
 <div class="memory">
 <small>LESSON_002</small>
 <h3>Take Risks</h3>
-<p>
-Life isn't always that serious.
-Sometimes you can take a risk, survive it and keep moving.
-</p>
+<p>Life isn't always that serious. Sometimes you can take a risk, survive it and keep moving.</p>
 </div>
 
 <div class="memory">
 <small>LESSON_003</small>
 <h3>Improve Yourself</h3>
-<p>
-I discovered that I need to keep improving myself,
-especially when it comes to procrastination.
-</p>
+<p>I discovered that I need to keep improving myself, especially when it comes to procrastination.</p>
 </div>
 
 <div class="memory">
 <small>LESSON_004</small>
 <h3>Love</h3>
-<p>
-Perhaps the biggest thing I learned was how deeply I can love.
-</p>
+<p>Perhaps the biggest thing I learned was how deeply I can love.</p>
 </div>
 
 <div class="memory">
 <small>LESSON_005</small>
 <h3>Don't Let Anyone Rule You</h3>
-<p>
-Don't allow someone else to decide who you should become.
-</p>
+<p>Don't allow someone else to decide who you should become.</p>
 </div>
 
 </div>
@@ -943,236 +813,150 @@ not only myself. I'm rebuilding everything.
 </section>
 
 
-<!-- =========================
-     TIMELINE
-========================= -->
+<!-- TIMELINE -->
 
 <section class="page" id="timeline">
 
-<div class="system">
-&gt; timeline.exe
-</div>
+<div class="system">&gt; timeline.exe</div>
+<div class="kicker">THE TIMELINE</div>
 
-<div class="kicker">
-THE TIMELINE
-</div>
-
-<h2>
-2024 → 2025 → 2026 → NEXT
-</h2>
+<h2>2024 → 2025 → 2026 → NEXT</h2>
 
 <div class="timeline">
 
 <div class="event">
-
 <b>2024</b>
-
-<h3>
-The Beginning ✦
-</h3>
-
+<h3>The Beginning ✦</h3>
 <p>
 New experiences. Walks. Conversations.
 Ice cream. Java. Firsts. Difficult moments and memories.
 </p>
-
 </div>
 
 <div class="event">
-
 <b>2025</b>
-
-<h3>
-The Complicated Build
-</h3>
-
+<h3>The Complicated Build</h3>
 <p>
 Good memories, hard moments, growing, learning and changing.
 </p>
-
 </div>
 
 <div class="event">
-
 <b>2026</b>
-
-<h3>
-Rebuilding 🩷
-</h3>
-
+<h3>Rebuilding 🩷</h3>
 <p>
 New responsibilities. New dreams.
 Germany. Technology. Writing. Building.
 </p>
-
 </div>
 
 <div class="event">
-
 <b>NEXT</b>
-
-<h3>
-Unknown ✨
-</h3>
-
+<h3>Unknown ✨</h3>
 <p>
 No one knows exactly what comes next.
 And maybe that's okay.
 </p>
-
 </div>
 
 </div>
-
 </section>
 
 
-<!-- =========================
-     MEMORIES
-========================= -->
+<!-- MEMORIES -->
 
 <section class="page" id="memories">
 
-<div class="system">
-&gt; memory.vault // open
-</div>
+<div class="system">&gt; memory.vault // open</div>
+<div class="kicker">MEMORY LANE</div>
 
-<div class="kicker">
-MEMORY LANE
-</div>
-
-<h2>
-The Little Things ♡
-</h2>
+<h2>The Little Things ♡</h2>
 
 <div class="memory-grid">
 
 <div class="memory">
 <small>MEMORY_001</small>
 <h3>🍦 The Ice Cream Date</h3>
-<p>
-We went for ice cream, and you bought mine.
-Simple, but it stayed.
-</p>
+<p>We went for ice cream, and you bought mine. Simple, but it stayed.</p>
 </div>
 
 <div class="memory">
 <small>MEMORY_002</small>
 <h3>🌿 The First Walk</h3>
-<p>
-We walked, talked and spent time together.
-And somewhere in that walk came my first kiss.
-</p>
+<p>We walked, talked and spent time together. And somewhere in that walk came my first kiss.</p>
 </div>
 
 <div class="memory">
 <small>MEMORY_003</small>
 <h3>The Railway Apology</h3>
-<p>
-You apologized and acknowledged that you hadn't always been the best to me.
-I remember how loved I felt.
-</p>
+<p>You apologized and acknowledged that you hadn't always been the best to me. I remember how loved I felt.</p>
 </div>
 
 <div class="memory">
 <small>MEMORY_004</small>
 <h3>🤍 Everything Will Be Okay</h3>
-<p>
-You noticed when I was crying, stayed and gave me a shoulder to cry on.
-</p>
+<p>You noticed when I was crying, stayed and gave me a shoulder to cry on.</p>
 </div>
 
 <div class="memory">
 <small>MEMORY_005</small>
 <h3>🌿 Easter 2025</h3>
-<p>
-A whole day together:
-sitting around, watching a movie and simply existing in the same space.
-</p>
+<p>A whole day together: sitting around, watching a movie and simply existing in the same space.</p>
 </div>
 
 <div class="memory">
 <small>MEMORY_006</small>
 <h3>💻 Java_001</h3>
-<p>
-You taught me Java.
-The lessons stopped, but the memory stayed.
-</p>
+<p>You taught me Java. The lessons stopped, but the memory stayed.</p>
 </div>
 
 <div class="memory">
 <small>MEMORY_007</small>
 <h3>🔐 Together</h3>
-<p>
-November–December 2024 was stressful,
-but you stood beside me and we pushed through it together.
-</p>
+<p>November–December 2024 was stressful, but you stood beside me and we pushed through it together.</p>
 </div>
 
 <div class="memory">
 <small>MEMORY_008</small>
 <h3>🥪 Sausages & Simple Days</h3>
-<p>
-You bought sausages, I cooked,
-and somehow ordinary moments became memories.
-</p>
+<p>You bought sausages, I cooked, and somehow ordinary moments became memories.</p>
 </div>
 
 <div class="memory">
 <small>MEMORY_009</small>
 <h3>💻 The Laptop Moment</h3>
-<p>
-I showed you my broken laptop and, for a moment,
-felt cared for in that little father-figure way that meant more than I could explain.
-</p>
+<p>I showed you my broken laptop and, for a moment, felt cared for in that little father-figure way that meant more than I could explain.</p>
 </div>
 
 </div>
-
 </section>
 
 
-<!-- =========================
-     PHOTO GARDEN
-========================= -->
+<!-- PHOTO GARDEN -->
 
 <section class="page" id="photos">
 
-<div class="system">
-&gt; photo.garden // growing
-</div>
+<div class="system">&gt; photo.garden // growing</div>
+<div class="kicker">OUR PHOTO GARDEN 📸</div>
 
-<div class="kicker">
-OUR PHOTO GARDEN 📸
-</div>
-
-<h2>
-Add As You Go
-</h2>
+<h2>Add As You Go</h2>
 
 <div class="garden-title">
 Some memories are better seen than explained. 🌷
 </div>
 
 <div class="section-note">
-
 This space is intentionally open-ended.
-
 <br><br>
-
 Whenever you remember another moment,
 come back and plant it here.
-
 </div>
 
 <div class="photo-actions">
 
-<label for="photoInput">
-
-<button type="button" class="primary">
+<!-- THIS IS THE FIX -->
+<label for="photoInput" class="upload-button">
 ＋ ADD A MEMORY
-</button>
-
 </label>
 
 <input
@@ -1188,15 +972,9 @@ CLEAR ALL PHOTOS
 
 </div>
 
-<div
-class="status"
-id="photoStatus">
-</div>
+<div class="status" id="photoStatus"></div>
 
-<div
-id="photoGrid"
-class="photo-grid">
-</div>
+<div id="photoGrid" class="photo-grid"></div>
 
 <div class="footer">
 THE GARDEN GROWS WITH YOU 💙🩷
@@ -1205,27 +983,17 @@ THE GARDEN GROWS WITH YOU 💙🩷
 </section>
 
 
-<!-- =========================
-     GERMANY
-========================= -->
+<!-- GERMANY -->
 
 <section class="page" id="germany">
 
-<div class="system">
-&gt; journey.germany.exe
-</div>
+<div class="system">&gt; journey.germany.exe</div>
+<div class="kicker">A NEW CHAPTER</div>
 
-<div class="kicker">
-A NEW CHAPTER
-</div>
-
-<h2>
-Germany 🇩🇪✨
-</h2>
+<h2>Germany 🇩🇪✨</h2>
 
 <p>
-Somewhere along the way,
-my own life started changing too.
+Somewhere along the way, my own life started changing too.
 </p>
 
 <p>
@@ -1242,13 +1010,11 @@ It is about where I am going.
 </p>
 
 <div class="tech">
-
 2024 → BEGINNING<br>
 2025 → LESSONS<br>
 2026 → GERMANY<br>
 2026 → NURSING<br>
 FUTURE → BUILDING 🌱
-
 </div>
 
 <div class="quote">
@@ -1259,23 +1025,14 @@ Sometimes we just have to keep walking.
 </section>
 
 
-<!-- =========================
-     MATHEW'S SPACE
-========================= -->
+<!-- MATHEW'S SPACE -->
 
 <section class="page" id="mathewspace">
 
-<div class="system">
-&gt; private.space // open
-</div>
+<div class="system">&gt; private.space // open</div>
+<div class="kicker">MATHEW'S SPACE 💙</div>
 
-<div class="kicker">
-MATHEW'S SPACE 💙
-</div>
-
-<h2>
-A Little Corner For You
-</h2>
+<h2>A Little Corner For You</h2>
 
 <div class="writing-intro">
 Write whenever you feel like it.
@@ -1284,42 +1041,30 @@ something you're thinking about, or simply something you want to leave here.
 There is no limit. Come back tomorrow and add another one.
 </div>
 
-
 <div class="thought-editor">
 
 <textarea
 id="mathewThoughtInput"
-placeholder=""
+placeholder="Write your thought here..."
 ></textarea>
 
 <div class="thought-buttons">
 
-<button
-class="primary"
-onclick="saveThought('mathew')">
+<button class="primary" onclick="saveThought('mathew')">
 ＋ SAVE THOUGHT
 </button>
 
-<button
-onclick="clearThought('mathew')">
+<button onclick="clearThought('mathew')">
 CLEAR
 </button>
 
 </div>
 
-<div
-class="status"
-id="mathewThoughtStatus">
-</div>
+<div class="status" id="mathewThoughtStatus"></div>
 
 </div>
 
-
-<div
-id="mathewThoughtList"
-class="thought-list">
-</div>
-
+<div id="mathewThoughtList" class="thought-list"></div>
 
 <div class="big-message-title blue">
 Mathew's Message 💙
@@ -1328,8 +1073,8 @@ Mathew's Message 💙
 <textarea
 id="mathewMessage"
 class="big-message"
-placeholder="">
-</textarea>
+placeholder="Write your message here..."
+></textarea>
 
 <button
 class="primary"
@@ -1337,31 +1082,19 @@ onclick="saveMessage('mathewMessage','mathewMessageStatus')">
 SAVE MESSAGE
 </button>
 
-<div
-class="status"
-id="mathewMessageStatus">
-</div>
+<div class="status" id="mathewMessageStatus"></div>
 
 </section>
 
 
-<!-- =========================
-     MERCY'S PAGE
-========================= -->
+<!-- MERCY -->
 
 <section class="page" id="mercy">
 
-<div class="system">
-&gt; my.page // open
-</div>
+<div class="system">&gt; my.page // open</div>
+<div class="kicker">MY PAGE 🩷</div>
 
-<div class="kicker">
-MY PAGE 🩷
-</div>
-
-<h2>
-My Little Corner
-</h2>
+<h2>My Little Corner</h2>
 
 <div class="writing-intro">
 A place for whatever I want to leave here.
@@ -1370,42 +1103,30 @@ something I'm feeling, or simply words that belong here.
 There is no limit. I can keep adding to this page forever.
 </div>
 
-
 <div class="thought-editor">
 
 <textarea
 id="mercyThoughtInput"
-placeholder=""
+placeholder="Write your thought here..."
 ></textarea>
 
 <div class="thought-buttons">
 
-<button
-class="primary"
-onclick="saveThought('mercy')">
+<button class="primary" onclick="saveThought('mercy')">
 ＋ SAVE THOUGHT
 </button>
 
-<button
-onclick="clearThought('mercy')">
+<button onclick="clearThought('mercy')">
 CLEAR
 </button>
 
 </div>
 
-<div
-class="status"
-id="mercyThoughtStatus">
-</div>
+<div class="status" id="mercyThoughtStatus"></div>
 
 </div>
 
-
-<div
-id="mercyThoughtList"
-class="thought-list">
-</div>
-
+<div id="mercyThoughtList" class="thought-list"></div>
 
 <div class="big-message-title">
 My Message 🩷
@@ -1414,8 +1135,8 @@ My Message 🩷
 <textarea
 id="mercyMessage"
 class="big-message"
-placeholder="">
-</textarea>
+placeholder="Write your message here..."
+></textarea>
 
 <button
 class="primary"
@@ -1423,54 +1144,33 @@ onclick="saveMessage('mercyMessage','mercyMessageStatus')">
 SAVE MESSAGE
 </button>
 
-<div
-class="status"
-id="mercyMessageStatus">
-</div>
+<div class="status" id="mercyMessageStatus"></div>
 
 </section>
 
 
-<!-- =========================
-     SURPRISE
-========================= -->
+<!-- SURPRISE -->
 
 <section class="page" id="surprise">
 
-<div class="system">
-&gt; surprise.exe // waiting
-</div>
+<div class="system">&gt; surprise.exe // waiting</div>
+<div class="kicker">A LITTLE SOMETHING ✨</div>
 
-<div class="kicker">
-A LITTLE SOMETHING ✨
-</div>
-
-<h2>
-Are You Curious?
-</h2>
+<h2>Are You Curious?</h2>
 
 <div class="surprise">
 
-<div
-style="font-size:50px"
-id="lock">
-🔐
-</div>
+<div style="font-size:50px" id="lock">🔐</div>
 
 <p>
 There may or may not be something hidden here.
 </p>
 
-<button
-class="primary"
-onclick="surprise()">
+<button class="primary" onclick="surprise()">
 UNLOCK ✦
 </button>
 
-<div
-class="result"
-id="result">
-</div>
+<div class="result" id="result"></div>
 
 </div>
 
@@ -1479,7 +1179,6 @@ Every good archive needs at least one thing you weren't expecting. 😂
 </div>
 
 </section>
-
 
 </div>
 </div>
@@ -1492,13 +1191,11 @@ Every good archive needs at least one thing you weren't expecting. 😂
    PAGE NAVIGATION
 ========================= */
 
-const pages=[
-...document.querySelectorAll(".page")
-];
+const pages=[...document.querySelectorAll(".page")];
 
 function go(id){
 
-pages.forEach(function(page){
+pages.forEach(page=>{
 page.classList.remove("active");
 });
 
@@ -1520,52 +1217,43 @@ behavior:"smooth"
    UNLIMITED THOUGHTS
 ========================= */
 
-/*
-   Each person has their own separate
-   unlimited collection of thoughts.
-
-   Mathew:
-   localStorage key = mathewThoughts
-
-   Mercy:
-   localStorage key = mercyThoughts
-*/
-
-
 function saveThought(person){
 
-const input=
-document.getElementById(
+const input=document.getElementById(
 person+"ThoughtInput"
 );
 
-const text=
-input.value.trim();
-
+const text=input.value.trim();
 
 if(!text){
 
 document.getElementById(
 person+"ThoughtStatus"
-).textContent=
-"NOTHING TO SAVE YET.";
+).textContent="NOTHING TO SAVE YET.";
 
 return;
 
 }
 
 
-/* Get all existing thoughts */
+/*
+Every thought is stored as a separate
+item inside an array.
 
-let thoughts=
-JSON.parse(
+There is NO limit.
+*/
+
+let thoughts=JSON.parse(
 localStorage.getItem(
 person+"Thoughts"
 ) || "[]"
 );
 
 
-/* Add the new thought */
+/*
+Save the current date and time
+automatically when the thought is added.
+*/
 
 thoughts.push({
 
@@ -1582,7 +1270,7 @@ timeStyle:"short"
 });
 
 
-/* Save EVERYTHING again */
+/* Save the entire collection */
 
 localStorage.setItem(
 person+"Thoughts",
@@ -1590,20 +1278,19 @@ JSON.stringify(thoughts)
 );
 
 
-/* Clear the writing box */
+/* Empty the writing box */
 
 input.value="";
 
 
-/* Show confirmation */
+/* Confirmation */
 
 document.getElementById(
 person+"ThoughtStatus"
-).textContent=
-"SAVED ✓";
+).textContent="SAVED ✓";
 
 
-/* Display all thoughts */
+/* Show all thoughts */
 
 renderThoughts(person);
 
@@ -1633,32 +1320,20 @@ person+"ThoughtStatus"
 
 function renderThoughts(person){
 
-const container=
-document.getElementById(
+const container=document.getElementById(
 person+"ThoughtList"
 );
 
-if(!container){
-return;
-}
+if(!container)return;
 
-
-/* Get all saved thoughts */
-
-const thoughts=
-JSON.parse(
+const thoughts=JSON.parse(
 localStorage.getItem(
 person+"Thoughts"
 ) || "[]"
 );
 
-
-/* Empty the display */
-
 container.innerHTML="";
 
-
-/* Nothing saved yet */
 
 if(!thoughts.length){
 
@@ -1686,59 +1361,55 @@ return;
 }
 
 
-/* Display every thought */
+/*
+Newest thoughts appear first.
+*/
 
-thoughts.forEach(
-function(thought,index){
+[...thoughts]
+.reverse()
+.forEach(function(thought,index){
 
-const card=
-document.createElement("div");
+const card=document.createElement("div");
 
-card.className=
-"thought-card";
-
-
-const date=
-document.createElement("div");
-
-date.className=
-"thought-date";
-
-date.textContent=
-thought.date;
+card.className="thought-card";
 
 
-const text=
-document.createElement("div");
+const date=document.createElement("div");
 
-text.className=
-"thought-text";
+date.className="thought-date";
 
-text.textContent=
-thought.text;
+date.textContent=thought.date;
 
 
-const remove=
-document.createElement("button");
+const text=document.createElement("div");
 
-remove.className=
-"thought-remove";
+text.className="thought-text";
 
-remove.textContent=
-"REMOVE";
+text.textContent=thought.text;
 
 
-remove.onclick=
-function(){
+const remove=document.createElement("button");
 
-if(
-confirm(
-"Remove this thought?"
-)
-){
+remove.className="thought-remove";
+
+remove.textContent="REMOVE";
+
+
+/*
+Because the displayed array is reversed,
+we calculate the real position
+before removing.
+*/
+
+remove.onclick=function(){
+
+if(confirm("Remove this thought?")){
+
+const originalIndex=
+thoughts.length-1-index;
 
 thoughts.splice(
-index,
+originalIndex,
 1
 );
 
@@ -1755,9 +1426,7 @@ renderThoughts(person);
 
 
 card.appendChild(date);
-
 card.appendChild(text);
-
 card.appendChild(remove);
 
 container.appendChild(card);
@@ -1768,55 +1437,42 @@ container.appendChild(card);
 
 
 /* =========================
-   LONG MESSAGE
+   LARGE MESSAGE
 ========================= */
 
-function saveMessage(
-id,
-statusId
-){
+function saveMessage(id,statusId){
 
-const text=
-document.getElementById(id).value;
-
+const text=document.getElementById(id).value;
 
 if(!text.trim()){
 
 document.getElementById(
 statusId
-).textContent=
-"NOTHING TO SAVE YET.";
+).textContent="NOTHING TO SAVE YET.";
 
 return;
 
 }
-
 
 localStorage.setItem(
 id,
 text
 );
 
-
 document.getElementById(
 statusId
-).textContent=
-"SAVED ✓";
+).textContent="SAVED ✓";
 
 }
 
 
 function loadMessage(id){
 
-const saved=
-localStorage.getItem(id);
+const saved=localStorage.getItem(id);
 
 if(saved){
 
-document.getElementById(
-id
-).value=
-saved;
+document.getElementById(id).value=saved;
 
 }
 
@@ -1829,11 +1485,7 @@ saved;
 
 function surprise(){
 
-document.getElementById(
-"lock"
-).textContent=
-"✨";
-
+document.getElementById("lock").textContent="✨";
 
 const messages=[
 
@@ -1853,19 +1505,13 @@ const messages=[
 
 ];
 
-
-const random=
-messages[
-Math.floor(
-Math.random()*messages.length
-)
+const random=messages[
+Math.floor(Math.random()*messages.length)
 ];
-
 
 document.getElementById(
 "result"
-).textContent=
-random;
+).textContent=random;
 
 }
 
@@ -1874,8 +1520,7 @@ random;
    PHOTO GARDEN
 ========================= */
 
-let photos=
-JSON.parse(
+let photos=JSON.parse(
 localStorage.getItem(
 "photoGarden"
 ) || "[]"
@@ -1888,8 +1533,7 @@ localStorage.getItem(
 
 function renderPhotos(){
 
-const grid=
-document.getElementById(
+const grid=document.getElementById(
 "photoGrid"
 );
 
@@ -1900,9 +1544,7 @@ if(!photos.length){
 
 grid.innerHTML=`
 
-<div
-class="empty"
-style="grid-column:1/-1">
+<div class="empty" style="grid-column:1/-1">
 
 🌷
 
@@ -1926,48 +1568,65 @@ return;
 }
 
 
-photos.forEach(
-function(photo,index){
+photos.forEach(function(photo,index){
 
-const wrap=
-document.createElement("div");
+const wrap=document.createElement("div");
 
-wrap.className=
-"polaroid";
+wrap.className="polaroid";
 
 
-wrap.innerHTML=`
+/*
+We create the elements directly instead of
+putting the caption into innerHTML.
+This makes the photo garden safer and
+more reliable.
+*/
 
-<button
-class="remove"
-onclick="removePhoto(${index})">
 
-REMOVE
+const remove=document.createElement("button");
 
-</button>
+remove.className="remove";
 
-<img
-src="${photo.data}"
-alt="Memory ${index+1}"
->
+remove.textContent="REMOVE";
 
-<div class="caption">
+remove.onclick=function(){
+removePhoto(index);
+};
 
-<input
-value="${escapeHtml(
-photo.caption ||
-"A memory worth keeping ♡"
-)}"
-onchange="updateCaption(
-${index},
-this.value
-)"
->
 
-</div>
+const image=document.createElement("img");
 
-`;
+image.src=photo.data;
 
+image.alt="Memory "+(index+1);
+
+
+const caption=document.createElement("div");
+
+caption.className="caption";
+
+
+const input=document.createElement("input");
+
+input.value=photo.caption ||
+"A memory worth keeping ♡";
+
+
+input.onchange=function(){
+
+updateCaption(
+index,
+input.value
+);
+
+};
+
+
+caption.appendChild(input);
+
+wrap.appendChild(remove);
+wrap.appendChild(image);
+wrap.appendChild(caption);
 
 grid.appendChild(wrap);
 
@@ -1977,100 +1636,55 @@ grid.appendChild(wrap);
 
 
 /* =========================
-   SAFE CAPTION
+   PHOTO UPLOAD
 ========================= */
 
-function escapeHtml(text){
-
-return String(text)
-
-.replace(
-/&/g,
-"&amp;"
-)
-
-.replace(
-/"/g,
-"&quot;"
-)
-
-.replace(
-/</g,
-"&lt;"
-)
-
-.replace(
-/>/g,
-"&gt;"
-);
-
-}
-
-
-/* =========================
-   ADD PHOTOS
-========================= */
-
-document
-.getElementById(
+document.getElementById(
 "photoInput"
-)
-.addEventListener(
+).addEventListener(
 "change",
 function(event){
 
-const files=
-[...event.target.files];
+const files=[
+...event.target.files
+];
+
+if(!files.length)return;
 
 
-if(!files.length){
-return;
-}
-
+/*
+Read each selected image.
+*/
 
 let completed=0;
 
+files.forEach(function(file){
 
-files.forEach(
-function(file){
+if(!file.type.startsWith("image/")){
+completed++;
+return;
+}
 
-const reader=
-new FileReader();
+const reader=new FileReader();
 
-
-reader.onload=
-function(e){
+reader.onload=function(e){
 
 photos.push({
 
 data:e.target.result,
 
-caption:
-file.name.replace(
+caption:file.name.replace(
 /\.[^/.]+$/,
 ""
 )
 
 });
 
-
 completed++;
 
+if(completed===files.length){
 
-if(
-completed===
-files.length
-){
-
-try{
-
-localStorage.setItem(
-"photoGarden",
-JSON.stringify(
-photos
-)
-);
-
+savePhotos();
 
 document.getElementById(
 "photoStatus"
@@ -2078,32 +1692,35 @@ document.getElementById(
 files.length+
 " MEMORY(IES) ADDED ✓";
 
-
 renderPhotos();
-
-
-}
-
-catch(error){
-
-document.getElementById(
-"photoStatus"
-).textContent=
-"Browser storage is full. Try smaller photos.";
-
-}
 
 }
 
 };
 
+reader.onerror=function(){
 
-reader.readAsDataURL(
-file
-);
+completed++;
+
+if(completed===files.length){
+
+savePhotos();
+
+renderPhotos();
+
+}
+
+};
+
+reader.readAsDataURL(file);
 
 });
 
+
+/*
+Reset the input so the same photo
+can be selected again later.
+*/
 
 event.target.value="";
 
@@ -2112,24 +1729,41 @@ event.target.value="";
 
 
 /* =========================
-   CHANGE PHOTO CAPTION
+   SAVE PHOTOS
 ========================= */
 
-function updateCaption(
-index,
-value
-){
+function savePhotos(){
 
-photos[index].caption=
-value;
-
+try{
 
 localStorage.setItem(
 "photoGarden",
-JSON.stringify(
-photos
-)
+JSON.stringify(photos)
 );
+
+}
+
+catch(error){
+
+document.getElementById(
+"photoStatus"
+).textContent=
+"STORAGE FULL — TRY SMALLER PHOTOS.";
+
+}
+
+}
+
+
+/* =========================
+   CHANGE CAPTION
+========================= */
+
+function updateCaption(index,value){
+
+photos[index].caption=value;
+
+savePhotos();
 
 }
 
@@ -2140,25 +1774,13 @@ photos
 
 function removePhoto(index){
 
-if(
-confirm(
+if(confirm(
 "Remove this memory from the garden?"
-)
-){
+)){
 
-photos.splice(
-index,
-1
-);
+photos.splice(index,1);
 
-
-localStorage.setItem(
-"photoGarden",
-JSON.stringify(
-photos
-)
-);
-
+savePhotos();
 
 renderPhotos();
 
@@ -2173,16 +1795,11 @@ renderPhotos();
 
 function clearPhotos(){
 
-if(!photos.length){
-return;
-}
+if(!photos.length)return;
 
-
-if(
-confirm(
+if(confirm(
 "Remove all photos from the garden?"
-)
-){
+)){
 
 photos=[];
 
@@ -2201,21 +1818,13 @@ renderPhotos();
    LOAD EVERYTHING
 ========================= */
 
-loadMessage(
-"mathewMessage"
-);
+loadMessage("mathewMessage");
 
-loadMessage(
-"mercyMessage"
-);
+loadMessage("mercyMessage");
 
-renderThoughts(
-"mathew"
-);
+renderThoughts("mathew");
 
-renderThoughts(
-"mercy"
-);
+renderThoughts("mercy");
 
 renderPhotos();
 
@@ -2223,3 +1832,4 @@ renderPhotos();
 
 </body>
 </html>
+```
