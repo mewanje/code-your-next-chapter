@@ -332,10 +332,34 @@ margin:0;
 line-height:1.65;
 }
 
-textarea{
+
+/* =========================
+   WRITING / JOURNAL AREAS
+   ========================= */
+
+.writing-intro{
+padding:18px;
+border-radius:15px;
+background:
+linear-gradient(
+135deg,
+rgba(80,120,230,.10),
+rgba(230,100,175,.08)
+);
+border:1px solid rgba(140,160,240,.18);
+color:#bfc5dc;
+line-height:1.7;
+font-size:14px;
+margin:20px 0 25px;
+}
+
+.thought-editor{
+margin:25px 0 35px;
+}
+
+.thought-editor textarea{
 width:100%;
-height:270px;
-margin-top:15px;
+height:150px;
 padding:18px;
 border-radius:15px;
 border:1px solid rgba(128,153,223,.27);
@@ -346,9 +370,111 @@ resize:vertical;
 outline:none;
 }
 
-textarea:focus{
+.thought-editor textarea:focus{
 border-color:#ff8fc7;
 box-shadow:0 0 25px rgba(255,120,190,.07);
+}
+
+.thought-buttons{
+display:flex;
+flex-wrap:wrap;
+gap:5px;
+margin-top:8px;
+}
+
+.thought-list{
+margin-top:30px;
+}
+
+.thought-card{
+padding:20px;
+margin:15px 0;
+border-radius:17px;
+background:
+linear-gradient(
+145deg,
+rgba(38,54,95,.48),
+rgba(48,23,47,.48)
+);
+border:1px solid rgba(128,153,223,.21);
+box-shadow:0 10px 25px rgba(0,0,0,.15);
+animation:appear .35s ease;
+}
+
+.thought-date{
+font:9px "Courier New",monospace;
+letter-spacing:1px;
+color:#8bcaff;
+margin-bottom:12px;
+}
+
+.thought-text{
+white-space:pre-wrap;
+color:#d8dcef;
+line-height:1.8;
+font-size:15px;
+}
+
+.thought-remove{
+background:#25283c;
+color:#fff;
+border:0;
+font-size:9px;
+margin-top:14px;
+}
+
+.no-thoughts{
+padding:35px 20px;
+text-align:center;
+border:1px dashed rgba(120,151,223,.30);
+border-radius:18px;
+color:#8f98b8;
+line-height:1.8;
+}
+
+.big-message-title{
+font-size:23px;
+margin:45px 0 12px;
+color:#ffafd5;
+}
+
+.big-message-title.blue{
+color:#8dc8ff;
+}
+
+.big-message{
+width:100%;
+height:360px;
+padding:20px;
+border-radius:17px;
+border:1px solid rgba(128,153,223,.27);
+background:#070a15;
+color:#f3f4ff;
+font:15px/1.8 Georgia,serif;
+resize:vertical;
+outline:none;
+}
+
+.big-message:focus{
+border-color:#ff8fc7;
+box-shadow:0 0 25px rgba(255,120,190,.07);
+}
+
+
+/* =========================
+   PHOTOS
+   ========================= */
+
+textarea{
+width:100%;
+padding:18px;
+border-radius:15px;
+border:1px solid rgba(128,153,223,.27);
+background:#070a15;
+color:#f3f4ff;
+font:15px/1.8 Georgia,serif;
+resize:vertical;
+outline:none;
 }
 
 .status{
@@ -365,7 +491,9 @@ flex-wrap:wrap;
 margin:20px 0;
 }
 
-input[type=file]{display:none}
+input[type=file]{
+display:none;
+}
 
 .photo-grid{
 display:grid;
@@ -461,7 +589,8 @@ margin-top:35px;
 .section-note{
 padding:18px;
 border-radius:15px;
-background:linear-gradient(
+background:
+linear-gradient(
 135deg,
 rgba(80,120,230,.10),
 rgba(230,100,175,.08)
@@ -532,7 +661,9 @@ font-size:52px;
 <div class="content">
 
 
-<!-- HOME -->
+<!-- =========================
+     HOME
+========================= -->
 
 <section class="page active" id="home">
 
@@ -605,13 +736,13 @@ Wander through it.
 <div class="card" onclick="go('mathewspace')">
 <div class="num">08</div>
 <h3>Mathew's Space 💭</h3>
-<p>No expectations. Just somewhere to let things out.</p>
+<p>A little corner for whatever he wants to leave here.</p>
 </div>
 
 <div class="card" onclick="go('mercy')">
 <div class="num">09</div>
 <h3>My Page 🩷</h3>
-<p>A little space for my thoughts.</p>
+<p>A little corner for whatever I want to leave here.</p>
 </div>
 
 <div class="card" onclick="go('surprise')">
@@ -629,7 +760,9 @@ Wander through it.
 </section>
 
 
-<!-- MATHEW -->
+<!-- =========================
+     MATHEW
+========================= -->
 
 <section class="page" id="mathew">
 
@@ -687,7 +820,9 @@ STATUS = BUILDING ✦
 </section>
 
 
-<!-- BUILDER -->
+<!-- =========================
+     BUILDER
+========================= -->
 
 <section class="page" id="builder">
 
@@ -736,7 +871,9 @@ Maybe one day we'll look back at the things you're building now and say,
 </section>
 
 
-<!-- LESSONS -->
+<!-- =========================
+     LESSONS
+========================= -->
 
 <section class="page" id="lessons">
 
@@ -806,7 +943,9 @@ not only myself. I'm rebuilding everything.
 </section>
 
 
-<!-- TIMELINE -->
+<!-- =========================
+     TIMELINE
+========================= -->
 
 <section class="page" id="timeline">
 
@@ -888,7 +1027,9 @@ And maybe that's okay.
 </section>
 
 
-<!-- MEMORIES -->
+<!-- =========================
+     MEMORIES
+========================= -->
 
 <section class="page" id="memories">
 
@@ -991,7 +1132,9 @@ felt cared for in that little father-figure way that meant more than I could exp
 </section>
 
 
-<!-- PHOTO GARDEN -->
+<!-- =========================
+     PHOTO GARDEN
+========================= -->
 
 <section class="page" id="photos">
 
@@ -1014,6 +1157,8 @@ Some memories are better seen than explained. 🌷
 <div class="section-note">
 
 This space is intentionally open-ended.
+
+<br><br>
 
 Whenever you remember another moment,
 come back and plant it here.
@@ -1060,7 +1205,9 @@ THE GARDEN GROWS WITH YOU 💙🩷
 </section>
 
 
-<!-- GERMANY -->
+<!-- =========================
+     GERMANY
+========================= -->
 
 <section class="page" id="germany">
 
@@ -1112,12 +1259,14 @@ Sometimes we just have to keep walking.
 </section>
 
 
-<!-- MATHEW SPACE -->
+<!-- =========================
+     MATHEW'S SPACE
+========================= -->
 
 <section class="page" id="mathewspace">
 
 <div class="system">
-&gt; private.space // optional
+&gt; private.space // open
 </div>
 
 <div class="kicker">
@@ -1125,39 +1274,80 @@ MATHEW'S SPACE 💙
 </div>
 
 <h2>
-A Place To Just Be
+A Little Corner For You
 </h2>
 
-<p>
-A thought. A frustration. A random idea.
-A bad day. A good day. Something that makes no sense.
-</p>
+<div class="writing-intro">
+Write whenever you feel like it.
+A thought from today, something that happened,
+something you're thinking about, or simply something you want to leave here.
+There is no limit. Come back tomorrow and add another one.
+</div>
 
-<p>
-No pressure to fill it.
-No pressure to explain it.
-</p>
+
+<div class="thought-editor">
 
 <textarea
-id="mathewText"
-placeholder="Write whatever you want here..."
+id="mathewThoughtInput"
+placeholder=""
 ></textarea>
+
+<div class="thought-buttons">
 
 <button
 class="primary"
-onclick="saveText('mathewText','mathewStatus')">
-SAVE THIS SPACE
+onclick="saveThought('mathew')">
+＋ SAVE THOUGHT
+</button>
+
+<button
+onclick="clearThought('mathew')">
+CLEAR
+</button>
+
+</div>
+
+<div
+class="status"
+id="mathewThoughtStatus">
+</div>
+
+</div>
+
+
+<div
+id="mathewThoughtList"
+class="thought-list">
+</div>
+
+
+<div class="big-message-title blue">
+Mathew's Message 💙
+</div>
+
+<textarea
+id="mathewMessage"
+class="big-message"
+placeholder="">
+</textarea>
+
+<button
+class="primary"
+onclick="saveMessage('mathewMessage','mathewMessageStatus')">
+SAVE MESSAGE
 </button>
 
 <div
 class="status"
-id="mathewStatus">
+id="mathewMessageStatus">
 </div>
 
 </section>
 
 
-<!-- MY PAGE -->
+<!-- =========================
+     MERCY'S PAGE
+========================= -->
 
 <section class="page" id="mercy">
 
@@ -1170,33 +1360,80 @@ MY PAGE 🩷
 </div>
 
 <h2>
-A Few Words
+My Little Corner
 </h2>
 
-<p>
-Some things are better written than said.
-</p>
+<div class="writing-intro">
+A place for whatever I want to leave here.
+A thought from today, something I don't want to forget,
+something I'm feeling, or simply words that belong here.
+There is no limit. I can keep adding to this page forever.
+</div>
+
+
+<div class="thought-editor">
 
 <textarea
-id="mercyText"
-placeholder="Write whatever you feel..."
+id="mercyThoughtInput"
+placeholder=""
 ></textarea>
+
+<div class="thought-buttons">
 
 <button
 class="primary"
-onclick="saveText('mercyText','mercyStatus')">
-SAVE MY MESSAGE
+onclick="saveThought('mercy')">
+＋ SAVE THOUGHT
+</button>
+
+<button
+onclick="clearThought('mercy')">
+CLEAR
+</button>
+
+</div>
+
+<div
+class="status"
+id="mercyThoughtStatus">
+</div>
+
+</div>
+
+
+<div
+id="mercyThoughtList"
+class="thought-list">
+</div>
+
+
+<div class="big-message-title">
+My Message 🩷
+</div>
+
+<textarea
+id="mercyMessage"
+class="big-message"
+placeholder="">
+</textarea>
+
+<button
+class="primary"
+onclick="saveMessage('mercyMessage','mercyMessageStatus')">
+SAVE MESSAGE
 </button>
 
 <div
 class="status"
-id="mercyStatus">
+id="mercyMessageStatus">
 </div>
 
 </section>
 
 
-<!-- SURPRISE -->
+<!-- =========================
+     SURPRISE
+========================= -->
 
 <section class="page" id="surprise">
 
@@ -1251,7 +1488,9 @@ Every good archive needs at least one thing you weren't expecting. 😂
 
 <script>
 
-/* PAGE NAVIGATION */
+/* =========================
+   PAGE NAVIGATION
+========================= */
 
 const pages=[
 ...document.querySelectorAll(".page")
@@ -1277,49 +1516,324 @@ behavior:"smooth"
 }
 
 
-/* SAVE TEXT */
+/* =========================
+   UNLIMITED THOUGHTS
+========================= */
 
-function saveText(id,statusId){
+/*
+   Each person has their own separate
+   unlimited collection of thoughts.
 
-const text=document.getElementById(id).value;
+   Mathew:
+   localStorage key = mathewThoughts
 
-if(!text.trim()){
+   Mercy:
+   localStorage key = mercyThoughts
+*/
 
-document.getElementById(statusId).textContent=
+
+function saveThought(person){
+
+const input=
+document.getElementById(
+person+"ThoughtInput"
+);
+
+const text=
+input.value.trim();
+
+
+if(!text){
+
+document.getElementById(
+person+"ThoughtStatus"
+).textContent=
 "NOTHING TO SAVE YET.";
 
 return;
 
 }
 
-localStorage.setItem(id,text);
 
-document.getElementById(statusId).textContent=
+/* Get all existing thoughts */
+
+let thoughts=
+JSON.parse(
+localStorage.getItem(
+person+"Thoughts"
+) || "[]"
+);
+
+
+/* Add the new thought */
+
+thoughts.push({
+
+text:text,
+
+date:new Date().toLocaleString(
+[],
+{
+dateStyle:"long",
+timeStyle:"short"
+}
+)
+
+});
+
+
+/* Save EVERYTHING again */
+
+localStorage.setItem(
+person+"Thoughts",
+JSON.stringify(thoughts)
+);
+
+
+/* Clear the writing box */
+
+input.value="";
+
+
+/* Show confirmation */
+
+document.getElementById(
+person+"ThoughtStatus"
+).textContent=
+"SAVED ✓";
+
+
+/* Display all thoughts */
+
+renderThoughts(person);
+
+}
+
+
+/* =========================
+   CLEAR CURRENT BOX
+========================= */
+
+function clearThought(person){
+
+document.getElementById(
+person+"ThoughtInput"
+).value="";
+
+document.getElementById(
+person+"ThoughtStatus"
+).textContent="";
+
+}
+
+
+/* =========================
+   DISPLAY ALL THOUGHTS
+========================= */
+
+function renderThoughts(person){
+
+const container=
+document.getElementById(
+person+"ThoughtList"
+);
+
+if(!container){
+return;
+}
+
+
+/* Get all saved thoughts */
+
+const thoughts=
+JSON.parse(
+localStorage.getItem(
+person+"Thoughts"
+) || "[]"
+);
+
+
+/* Empty the display */
+
+container.innerHTML="";
+
+
+/* Nothing saved yet */
+
+if(!thoughts.length){
+
+container.innerHTML=`
+
+<div class="no-thoughts">
+
+✦
+
+<br><br>
+
+Nothing here yet.
+
+<br><br>
+
+Whenever you feel like leaving something,
+write it above and save it.
+
+</div>
+
+`;
+
+return;
+
+}
+
+
+/* Display every thought */
+
+thoughts.forEach(
+function(thought,index){
+
+const card=
+document.createElement("div");
+
+card.className=
+"thought-card";
+
+
+const date=
+document.createElement("div");
+
+date.className=
+"thought-date";
+
+date.textContent=
+thought.date;
+
+
+const text=
+document.createElement("div");
+
+text.className=
+"thought-text";
+
+text.textContent=
+thought.text;
+
+
+const remove=
+document.createElement("button");
+
+remove.className=
+"thought-remove";
+
+remove.textContent=
+"REMOVE";
+
+
+remove.onclick=
+function(){
+
+if(
+confirm(
+"Remove this thought?"
+)
+){
+
+thoughts.splice(
+index,
+1
+);
+
+localStorage.setItem(
+person+"Thoughts",
+JSON.stringify(thoughts)
+);
+
+renderThoughts(person);
+
+}
+
+};
+
+
+card.appendChild(date);
+
+card.appendChild(text);
+
+card.appendChild(remove);
+
+container.appendChild(card);
+
+});
+
+}
+
+
+/* =========================
+   LONG MESSAGE
+========================= */
+
+function saveMessage(
+id,
+statusId
+){
+
+const text=
+document.getElementById(id).value;
+
+
+if(!text.trim()){
+
+document.getElementById(
+statusId
+).textContent=
+"NOTHING TO SAVE YET.";
+
+return;
+
+}
+
+
+localStorage.setItem(
+id,
+text
+);
+
+
+document.getElementById(
+statusId
+).textContent=
 "SAVED ✓";
 
 }
 
 
-/* LOAD TEXT */
+function loadMessage(id){
 
-function loadText(id){
-
-const saved=localStorage.getItem(id);
+const saved=
+localStorage.getItem(id);
 
 if(saved){
 
-document.getElementById(id).value=saved;
+document.getElementById(
+id
+).value=
+saved;
 
 }
 
 }
 
 
-/* SURPRISE */
+/* =========================
+   SURPRISE
+========================= */
 
 function surprise(){
 
-document.getElementById("lock").textContent="✨";
+document.getElementById(
+"lock"
+).textContent=
+"✨";
+
 
 const messages=[
 
@@ -1339,6 +1853,7 @@ const messages=[
 
 ];
 
+
 const random=
 messages[
 Math.floor(
@@ -1346,27 +1861,40 @@ Math.random()*messages.length
 )
 ];
 
-document.getElementById("result").textContent=random;
+
+document.getElementById(
+"result"
+).textContent=
+random;
 
 }
 
 
-/* PHOTO GARDEN */
+/* =========================
+   PHOTO GARDEN
+========================= */
 
 let photos=
 JSON.parse(
-localStorage.getItem("photoGarden") || "[]"
+localStorage.getItem(
+"photoGarden"
+) || "[]"
 );
 
 
-/* RENDER PHOTOS */
+/* =========================
+   RENDER PHOTOS
+========================= */
 
 function renderPhotos(){
 
 const grid=
-document.getElementById("photoGrid");
+document.getElementById(
+"photoGrid"
+);
 
 grid.innerHTML="";
+
 
 if(!photos.length){
 
@@ -1397,12 +1925,16 @@ return;
 
 }
 
-photos.forEach(function(photo,index){
+
+photos.forEach(
+function(photo,index){
 
 const wrap=
 document.createElement("div");
 
-wrap.className="polaroid";
+wrap.className=
+"polaroid";
+
 
 wrap.innerHTML=`
 
@@ -1422,13 +1954,20 @@ alt="Memory ${index+1}"
 <div class="caption">
 
 <input
-value="${escapeHtml(photo.caption || "A memory worth keeping ♡")}"
-onchange="updateCaption(${index},this.value)"
+value="${escapeHtml(
+photo.caption ||
+"A memory worth keeping ♡"
+)}"
+onchange="updateCaption(
+${index},
+this.value
+)"
 >
 
 </div>
 
 `;
+
 
 grid.appendChild(wrap);
 
@@ -1437,23 +1976,45 @@ grid.appendChild(wrap);
 }
 
 
-/* SAFE CAPTION */
+/* =========================
+   SAFE CAPTION
+========================= */
 
 function escapeHtml(text){
 
 return String(text)
-.replace(/&/g,"&amp;")
-.replace(/"/g,"&quot;")
-.replace(/</g,"&lt;")
-.replace(/>/g,"&gt;");
+
+.replace(
+/&/g,
+"&amp;"
+)
+
+.replace(
+/"/g,
+"&quot;"
+)
+
+.replace(
+/</g,
+"&lt;"
+)
+
+.replace(
+/>/g,
+"&gt;"
+);
 
 }
 
 
-/* ADD PHOTOS */
+/* =========================
+   ADD PHOTOS
+========================= */
 
 document
-.getElementById("photoInput")
+.getElementById(
+"photoInput"
+)
 .addEventListener(
 "change",
 function(event){
@@ -1461,16 +2022,21 @@ function(event){
 const files=
 [...event.target.files];
 
+
 if(!files.length){
 return;
 }
 
+
 let completed=0;
 
-files.forEach(function(file){
+
+files.forEach(
+function(file){
 
 const reader=
 new FileReader();
+
 
 reader.onload=
 function(e){
@@ -1487,16 +2053,24 @@ file.name.replace(
 
 });
 
+
 completed++;
 
-if(completed===files.length){
+
+if(
+completed===
+files.length
+){
 
 try{
 
 localStorage.setItem(
 "photoGarden",
-JSON.stringify(photos)
+JSON.stringify(
+photos
+)
 );
+
 
 document.getElementById(
 "photoStatus"
@@ -1504,7 +2078,9 @@ document.getElementById(
 files.length+
 " MEMORY(IES) ADDED ✓";
 
+
 renderPhotos();
+
 
 }
 
@@ -1521,9 +2097,13 @@ document.getElementById(
 
 };
 
-reader.readAsDataURL(file);
+
+reader.readAsDataURL(
+file
+);
 
 });
+
 
 event.target.value="";
 
@@ -1531,21 +2111,32 @@ event.target.value="";
 );
 
 
-/* CHANGE CAPTION */
+/* =========================
+   CHANGE PHOTO CAPTION
+========================= */
 
-function updateCaption(index,value){
+function updateCaption(
+index,
+value
+){
 
-photos[index].caption=value;
+photos[index].caption=
+value;
+
 
 localStorage.setItem(
 "photoGarden",
-JSON.stringify(photos)
+JSON.stringify(
+photos
+)
 );
 
 }
 
 
-/* REMOVE PHOTO */
+/* =========================
+   REMOVE PHOTO
+========================= */
 
 function removePhoto(index){
 
@@ -1555,12 +2146,19 @@ confirm(
 )
 ){
 
-photos.splice(index,1);
+photos.splice(
+index,
+1
+);
+
 
 localStorage.setItem(
 "photoGarden",
-JSON.stringify(photos)
+JSON.stringify(
+photos
+)
 );
+
 
 renderPhotos();
 
@@ -1569,13 +2167,16 @@ renderPhotos();
 }
 
 
-/* CLEAR ALL */
+/* =========================
+   CLEAR ALL PHOTOS
+========================= */
 
 function clearPhotos(){
 
 if(!photos.length){
 return;
 }
+
 
 if(
 confirm(
@@ -1596,11 +2197,25 @@ renderPhotos();
 }
 
 
-/* LOAD EVERYTHING */
+/* =========================
+   LOAD EVERYTHING
+========================= */
 
-loadText("mathewText");
+loadMessage(
+"mathewMessage"
+);
 
-loadText("mercyText");
+loadMessage(
+"mercyMessage"
+);
+
+renderThoughts(
+"mathew"
+);
+
+renderThoughts(
+"mercy"
+);
 
 renderPhotos();
 
