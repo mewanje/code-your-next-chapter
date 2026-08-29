@@ -398,8 +398,9 @@ resize:vertical;
 outline:none;
 }
 
+
 /* =========================
-   PHOTOS
+   PHOTOS ONLY
 ========================= */
 
 .status{
@@ -437,9 +438,9 @@ box-shadow:0 8px 25px rgba(113,156,255,.14);
 }
 
 .save-photo-button{
-background:linear-gradient(135deg,#55a879,#438caa,#6375d8);
-border:0;
 display:none;
+background:linear-gradient(135deg,#4d78dd,#8b62cf,#d46fa8);
+border:0;
 }
 
 .save-photo-button.show{
@@ -450,10 +451,6 @@ display:inline-block;
 display:grid;
 grid-template-columns:repeat(2,1fr);
 gap:20px;
-}
-
-.photo-card{
-position:relative;
 }
 
 .polaroid{
@@ -516,11 +513,11 @@ line-height:1.8;
 
 .pending-area{
 display:none;
-margin:25px 0;
-padding:20px;
+margin:20px 0;
+padding:18px;
 border-radius:18px;
 background:linear-gradient(145deg,rgba(38,54,95,.35),rgba(48,23,47,.35));
-border:1px solid rgba(140,160,240,.20);
+border:1px solid rgba(128,153,223,.21);
 }
 
 .pending-area.show{
@@ -542,14 +539,14 @@ gap:15px;
 
 .pending-photo{
 background:#f8f4ed;
-padding:8px 8px 5px;
+padding:10px 10px 6px;
 color:#25283a;
-box-shadow:0 10px 20px rgba(0,0,0,.3);
+box-shadow:0 10px 20px rgba(0,0,0,.35);
 }
 
 .pending-photo img{
 width:100%;
-height:180px;
+height:200px;
 object-fit:cover;
 display:block;
 }
@@ -560,7 +557,7 @@ border:0;
 outline:none;
 text-align:center;
 font:13px Georgia,serif;
-padding:8px 3px 4px;
+padding:8px 4px;
 background:transparent;
 color:#25283a;
 }
@@ -707,7 +704,7 @@ Wander through it.
 
 <div class="card" onclick="go('photos')">
 <div class="num">06</div>
-<h3>Memories Behind the Camera 📸</h3>
+<h3>Our Photo Garden 📸</h3>
 <p>Add memories whenever you want.</p>
 </div>
 
@@ -1003,7 +1000,7 @@ And maybe that's okay.
 
 <section class="page" id="photos">
 
-<div class="system">&gt; memories.behind.the.camera // growing</div>
+<div class="system">&gt; photo.garden // growing</div>
 <div class="kicker">MEMORIES BEHIND THE CAMERA 📸</div>
 
 <h2>Add As You Go</h2>
@@ -1018,7 +1015,7 @@ This space is intentionally open-ended.
 Whenever you remember another moment,
 come back and plant it here.
 <br><br>
-<strong>Photos are saved inside this browser when you press SAVE PHOTO.</strong>
+<strong>Choose a photo, then press SAVE PHOTO so it stays in your collection.</strong>
 </div>
 
 <div class="photo-actions">
@@ -1052,7 +1049,7 @@ CLEAR ALL PHOTOS
 <div id="pendingArea" class="pending-area">
 
 <div class="pending-title">
-MEMORIES WAITING TO BE SAVED ✦
+MEMORY PREVIEW — READY TO SAVE ✦
 </div>
 
 <div id="pendingGrid" class="pending-grid"></div>
@@ -1062,7 +1059,7 @@ MEMORIES WAITING TO BE SAVED ✦
 <div id="photoGrid" class="photo-grid"></div>
 
 <div class="footer">
-THE MEMORIES GROW WITH YOU 💙🩷
+THE GARDEN GROWS WITH YOU 💙🩷
 </div>
 
 </section>
@@ -1393,6 +1390,7 @@ person+"Thoughts"
 
 container.innerHTML="";
 
+
 if(!thoughts.length){
 
 container.innerHTML=`
@@ -1426,11 +1424,13 @@ const card=document.createElement("div");
 
 card.className="thought-card";
 
+
 const date=document.createElement("div");
 
 date.className="thought-date";
 
 date.textContent=thought.date;
+
 
 const text=document.createElement("div");
 
@@ -1438,11 +1438,13 @@ text.className="thought-text";
 
 text.textContent=thought.text;
 
+
 const remove=document.createElement("button");
 
 remove.className="thought-remove";
 
 remove.textContent="REMOVE";
+
 
 remove.onclick=function(){
 
@@ -1466,6 +1468,7 @@ renderThoughts(person);
 }
 
 };
+
 
 card.appendChild(date);
 card.appendChild(text);
@@ -1559,19 +1562,21 @@ document.getElementById(
 
 
 /* =========================
-   PHOTO MEMORY SYSTEM
+   PHOTO GARDEN ONLY
 ========================= */
 
 /*
-Saved photos live permanently in localStorage
-until the user clears them.
+Saved photos are stored in the browser.
 
-Pending photos are NOT saved until
+New photos first go into pendingPhotos.
+They are NOT permanently saved until
 SAVE PHOTO is pressed.
 */
 
 let photos=JSON.parse(
-localStorage.getItem("photoGarden") || "[]"
+localStorage.getItem(
+"photoGarden"
+) || "[]"
 );
 
 let pendingPhotos=[];
@@ -1580,12 +1585,6 @@ let pendingPhotos=[];
 /* =========================
    COMPRESS PHOTO
 ========================= */
-
-/*
-Large phone/camera images can be several MB.
-This function makes a smaller copy before
-saving it, greatly reducing storage problems.
-*/
 
 function compressImage(file){
 
@@ -1675,7 +1674,8 @@ reader.readAsDataURL(file);
 
 
 /* =========================
-   RENDER PENDING PHOTOS
+   DISPLAY PHOTOS WAITING
+   TO BE SAVED
 ========================= */
 
 function renderPendingPhotos(){
@@ -1708,17 +1708,20 @@ area.classList.add("show");
 
 saveButton.classList.add("show");
 
+
 pendingPhotos.forEach(function(photo,index){
 
 const card=document.createElement("div");
 
 card.className="pending-photo";
 
+
 const image=document.createElement("img");
 
 image.src=photo.data;
 
-image.alt="New memory";
+image.alt="Memory preview";
+
 
 const input=document.createElement("input");
 
@@ -1726,9 +1729,11 @@ input.value=photo.caption;
 
 input.oninput=function(){
 
-pendingPhotos[index].caption=input.value;
+pendingPhotos[index].caption=
+input.value;
 
 };
+
 
 card.appendChild(image);
 card.appendChild(input);
@@ -1750,7 +1755,9 @@ document.getElementById(
 "change",
 async function(event){
 
-const files=[...event.target.files];
+const files=[
+...event.target.files
+];
 
 if(!files.length)return;
 
@@ -1758,16 +1765,17 @@ const status=document.getElementById(
 "photoStatus"
 );
 
-status.textContent="PREPARING YOUR MEMORY...";
+status.textContent=
+"PREPARING YOUR PHOTO...";
+
 
 let added=0;
+
 
 for(const file of files){
 
 if(!file.type.startsWith("image/")){
-
 continue;
-
 }
 
 try{
@@ -1796,9 +1804,12 @@ console.error(error);
 
 }
 
+
 event.target.value="";
 
+
 renderPendingPhotos();
+
 
 if(added){
 
@@ -1818,7 +1829,7 @@ status.textContent=
 
 
 /* =========================
-   SAVE PENDING PHOTOS
+   SAVE PHOTO BUTTON
 ========================= */
 
 function savePendingPhotos(){
@@ -1834,9 +1845,20 @@ return;
 
 }
 
+
 const status=document.getElementById(
 "photoStatus"
 );
+
+
+/*
+Keep a copy of the old photos in case
+saving fails because browser storage
+is full.
+*/
+
+const oldPhotos=[...photos];
+
 
 try{
 
@@ -1846,18 +1868,20 @@ photos.push({
 
 data:photo.data,
 
-caption:photo.caption ||
-
+caption:
+photo.caption ||
 "A memory worth keeping ♡"
 
 });
 
 });
 
+
 localStorage.setItem(
 "photoGarden",
 JSON.stringify(photos)
 );
+
 
 pendingPhotos=[];
 
@@ -1865,25 +1889,27 @@ renderPendingPhotos();
 
 renderPhotos();
 
+
 status.textContent=
-"PHOTO SAVED PERMANENTLY ✓ 💾";
+"PHOTO SAVED ✓ 💾";
+
 
 }catch(error){
 
 console.error(error);
 
 /*
-If storage is still full, remove the photos
-that were just added to the saved array.
+Restore the previously saved collection
+if the browser cannot store the new photos.
 */
 
-photos=photos.slice(
-0,
-photos.length-pendingPhotos.length
-);
+photos=oldPhotos;
+
 
 status.textContent=
 "STORAGE FULL — TRY A SMALLER PHOTO.";
+
+renderPendingPhotos();
 
 }
 
@@ -1902,6 +1928,7 @@ const grid=document.getElementById(
 
 grid.innerHTML="";
 
+
 if(!photos.length){
 
 grid.innerHTML=`
@@ -1912,8 +1939,8 @@ grid.innerHTML=`
 
 <br><br>
 
-Your memories are waiting
-for their first photo.
+Your garden is waiting
+for its first memory.
 
 <br><br>
 
@@ -1929,15 +1956,13 @@ return;
 
 }
 
+
 photos.forEach(function(photo,index){
 
 const wrap=document.createElement("div");
 
-wrap.className="photo-card";
+wrap.className="polaroid";
 
-const polaroid=document.createElement("div");
-
-polaroid.className="polaroid";
 
 const remove=document.createElement("button");
 
@@ -1945,11 +1970,13 @@ remove.className="remove";
 
 remove.textContent="REMOVE";
 
+
 remove.onclick=function(){
 
 removePhoto(index);
 
 };
+
 
 const image=document.createElement("img");
 
@@ -1957,15 +1984,18 @@ image.src=photo.data;
 
 image.alt="Memory "+(index+1);
 
+
 const caption=document.createElement("div");
 
 caption.className="caption";
+
 
 const input=document.createElement("input");
 
 input.value=
 photo.caption ||
 "A memory worth keeping ♡";
+
 
 input.onchange=function(){
 
@@ -1976,13 +2006,12 @@ input.value
 
 };
 
+
 caption.appendChild(input);
 
-polaroid.appendChild(remove);
-polaroid.appendChild(image);
-polaroid.appendChild(caption);
-
-wrap.appendChild(polaroid);
+wrap.appendChild(remove);
+wrap.appendChild(image);
+wrap.appendChild(caption);
 
 grid.appendChild(wrap);
 
@@ -2040,7 +2069,7 @@ savePhotos();
 function removePhoto(index){
 
 if(confirm(
-"Remove this memory from the collection?"
+"Remove this memory from the garden?"
 )){
 
 photos.splice(index,1);
@@ -2048,11 +2077,6 @@ photos.splice(index,1);
 savePhotos();
 
 renderPhotos();
-
-document.getElementById(
-"photoStatus"
-).textContent=
-"MEMORY REMOVED.";
 
 }
 
@@ -2076,8 +2100,9 @@ return;
 
 }
 
+
 if(confirm(
-"Remove ALL saved photos from the collection?"
+"Remove all photos from the garden?"
 )){
 
 photos=[];
